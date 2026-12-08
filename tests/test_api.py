@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -38,8 +40,37 @@ def test_greedy_trap_and_pruning():
 
 @pytest.mark.parametrize("body", [{"strategy": "unknown"}, {"candidate_limit": 0},
                                    {"time_limit_s": -1}, {"seats": 5}])
-def test_bad_options(body):
-    assert client.post("/scenarios/abundant/recover", json=body).status_code == 422
+def test_bad_options(body, monkeypatch):
+    engine = Mock()
+    monkeypatch.setattr("reroute.api.run", engine)
+    response = client.post("/scenarios/abundant/recover", json=body)
+    assert response.status_code == 422
+    error, = response.json()["detail"]
+    field, value = next(iter(body.items()))
+    assert error["loc"] == ["body", field]
+    assert error["input"] == value
+    engine.assert_not_called()
+
+
+@pytest.mark.parametrize("field", ["time_limit_s", "candidate_limit"])
+@pytest.mark.parametrize(("token", "echo"), [
+    ("1e999", "inf"), ("-1e999", "-inf"), ("NaN", "nan"),
+    ("Infinity", "inf"), ("-Infinity", "-inf"),
+    ('{"nested":[1e999]}', {"nested": ["inf"]}),
+])
+def test_nonfinite_raw_request(field, token, echo, monkeypatch):
+    engine = Mock()
+    monkeypatch.setattr("reroute.api.run", engine)
+    response = client.post(
+        "/scenarios/bts-replay/recover", content=f'{{"{field}":{token}}}',
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 422
+    assert response.headers["content-type"] == "application/json"
+    error, = response.json()["detail"]
+    assert error["loc"] == ["body", field]
+    assert error["input"] == echo
+    engine.assert_not_called()
 
 
 def test_unknown_scenario():

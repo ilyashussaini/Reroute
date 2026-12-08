@@ -1,6 +1,10 @@
+from math import isfinite
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .recovery import run
@@ -8,6 +12,15 @@ from .scenarios import scenarios
 
 app = FastAPI(title="Reroute", version="0.1.0")
 catalog = scenarios()
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(_request: Request, exc: RequestValidationError):
+    # The decoder accepts nonfinite floats, but JSON cannot echo them as numbers.
+    detail = jsonable_encoder(exc.errors(), custom_encoder={
+        float: lambda value: value if isfinite(value) else str(value),
+    })
+    return JSONResponse(status_code=422, content={"detail": detail})
 
 
 class RecoveryRequest(BaseModel):
