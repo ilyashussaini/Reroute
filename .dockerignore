@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!uv.lock
+!reroute/
+!reroute/*.py
+!fixtures/
+!fixtures/**
+**/__pycache__/
