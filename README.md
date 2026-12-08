@@ -1,7 +1,39 @@
 # Reroute
 Reroute finds replacement itineraries after flight cancellations and allocates limited seats across passengers. In the two-passenger example, the first passenger can take either Chicago departure. Giving them the later one saves the only New York connection for the second passenger. Greedy recovers one passenger and global optimization recovers both.
 
-## Run locally
+## Run the dashboard
+
+```sh
+docker build -t reroute .
+docker run --rm -p 127.0.0.1:8000:8000 reroute
+```
+
+Open [Reroute on localhost](http://127.0.0.1:8000/). Choose a scenario and run **Compare both**. Select a strategy in the comparison table to switch the displayed allocation. Select a passenger to highlight all legs in their recovery itinerary. Select a route or use the flight-leg menu to inspect individual flights, remaining synthetic seats and the passengers sharing each leg. Selecting an airport filters that menu.
+
+[Desktop comparison](docs/dashboard-desktop.png) · [Mobile workspace](docs/dashboard-mobile.png)
+
+![Denver hub recovery comparison and flight inspector](docs/dashboard-desktop.png)
+
+### Develop and test
+
+Use Python 3.12, uv and Node 24. From the repository root:
+
+```sh
+uv sync --locked
+npm ci --prefix web
+npm run build --prefix web
+uv run pytest -q
+npm exec --prefix web -- playwright install chromium
+npm test --prefix web
+```
+
+Playwright starts FastAPI and exercises the built dashboard at desktop and mobile sizes. Its normal recovery tests use the actual engine. Response interception covers controlled server errors, delayed responses, and zero-demand and infeasible outputs that the bundled scenarios cannot produce. To regenerate the screenshots, set `REROUTE_SCREENSHOTS=1` and run the browser suite.
+
+For hot reload, run `uv run uvicorn reroute.api:app` and `npm run dev --prefix web` in separate terminals and open [the Vite development server](http://127.0.0.1:5173/). Vite forwards scenario requests to FastAPI. The production build serves the same dashboard and API from one origin.
+
+The map uses D3's Albers projection, U.S. Census Bureau state boundaries, and fixed airport coordinates for DEN, LAS, OMA, ORD and JFK. The basemap and fonts ship locally. Curves connect scheduled endpoints, and parallel flights are grouped by airport pair and status. The flight inspector exposes each underlying leg. Times use UTC. The historical replay represents a retrospective availability snapshot with synthetic passengers, seat counts and inter-carrier rules. [State boundaries from us-atlas](https://github.com/topojson/us-atlas) · [Pinned OpenFlights airport coordinates](https://github.com/jpatokal/openflights/blob/2e38b7b630b1ad1341e36357ede6eb8b8247d544/data/airports.dat) · [License notices](web/public/licenses)
+
+## Run the backend directly
 
 From the repository root, use Python 3.12 and uv. The lockfile pins runtime and test dependencies. Tests and demos use a bundled BTS extract.
 
@@ -12,12 +44,7 @@ uv run python -m reroute.evaluate
 uv run uvicorn reroute.api:app
 ```
 
-Open the [interactive API documentation](http://127.0.0.1:8000/docs). To run the same API with Docker:
-
-```sh
-docker build -t reroute .
-docker run --rm -p 127.0.0.1:8000:8000 reroute
-```
+Open the [interactive API documentation](http://127.0.0.1:8000/docs).
 
 | Method | Path | Response |
 |---|---|---|

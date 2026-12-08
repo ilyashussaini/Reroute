@@ -1,10 +1,12 @@
 from math import isfinite
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from .recovery import run
@@ -46,3 +48,8 @@ def scenario_detail(scenario_id: str):
 def recover(scenario_id: str, request: RecoveryRequest):
     strategies = ("greedy", "optimized") if request.strategy == "both" else (request.strategy,)
     return run(scenario_detail(scenario_id), strategies, request.candidate_limit, request.time_limit_s)
+
+
+dashboard = Path(__file__).resolve().parent.parent / "web" / "dist"
+if dashboard.is_dir():
+    app.mount("/", StaticFiles(directory=dashboard, html=True), name="dashboard")
