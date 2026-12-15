@@ -185,6 +185,6 @@ footer { @apply flex justify-between flex-wrap; gap: 6px 12px; color: var(--mute
   .route-count { display: none; }
   .route-hit { stroke-width: 23; }
   .airport-hit { r: 16px; }
-  .airport-code { pointer-events: none; }
+  .airport-code { pointer-events: bounding-box; }
   .legend { column-gap: 11px; padding: 8px 10px; }
 }

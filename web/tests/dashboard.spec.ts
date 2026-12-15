@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { Recovery, Scenario } from '../src/api';
 
 const scenarioSelect = (page: Page) => page.getByRole('combobox', { name: 'Scenario', exact: true });
@@ -19,6 +19,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('real comparison, keyboard map selection, timeline and shared seat capacity', async ({ page }) => {
+  await page.getByRole('button', { name: 'OMA · Omaha' }).locator('.airport-code').click();
+  await expect(page.getByRole('combobox', { name: 'Flights at OMA · Omaha' })).toHaveValue('I1');
   await page.getByRole('button', { name: 'DEN to ORD, 2 legs, available' }).press('Enter');
   const routeFlights = page.getByRole('combobox', { name: 'Flights from DEN to ORD' });
   await expect(routeFlights.locator('option')).toHaveText([
@@ -178,21 +180,92 @@ test('inspector availability follows the active strategy capacity', async ({ pag
   await expect(inspector.getByText('No recovery seats', { exact: true })).toBeVisible();
 });
 
-test.describe('touch routes', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
-  test('tapping the plotted OMA to DEN leg opens the operating flight', async ({ page }) => {
-    const route = page.getByRole('button', { name: 'OMA to DEN, 1 leg, operating with no recovery seats' });
+test.describe('touch map', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  async function tapCenter(page: Page, target: Locator) {
+    await target.scrollIntoViewIfNeeded();
+    const box = (await target.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  }
+
+  async function tapRoute(page: Page, route: Locator, allowOffCenter = false) {
     await route.scrollIntoViewIfNeeded();
-    const point = await route.locator('path.route-hit').evaluate((path: SVGPathElement) => {
-      const midpoint = path.getPointAtLength(path.getTotalLength() / 2);
-      const { x, y } = midpoint.matrixTransform(path.getScreenCTM()!);
-      return { x, y };
-    });
+    const point = await route.locator('.route-hit').evaluate((path: SVGPathElement, offCenter) => {
+      const length = path.getTotalLength();
+      const screen = path.getScreenCTM()!;
+      // Where routes cross, tap the exposed portion with the most clearance.
+      const fractions = offCenter ? Array.from({ length: 17 }, (_, i) => 0.1 + i * 0.05) : [0.5];
+      const target = path.parentElement;
+      let best: { x: number; y: number; clearance: number } | undefined;
+      for (const fraction of fractions) {
+        const { x, y } = path.getPointAtLength(length * fraction).matrixTransform(screen);
+        if (!offCenter) return { x, y };
+        if (document.elementFromPoint(x, y)?.closest('.map-route') !== target) continue;
+        const clearance = [2, 4, 6, 8].filter((radius) =>
+          [[radius, 0], [-radius, 0], [0, radius], [0, -radius]].every(([dx, dy]) => {
+            const neighbor = document.elementFromPoint(x + dx, y + dy)?.closest('[role="button"]');
+            return !neighbor || neighbor === target;
+          }),
+        ).length;
+        if (!best || clearance > best.clearance) best = { x, y, clearance };
+      }
+      return best ?? null;
+    }, allowOffCenter);
+    expect(point, await route.getAttribute('aria-label') ?? 'Plotted route').not.toBeNull();
+    if (!point) return;
     await page.touchscreen.tap(point.x, point.y);
-    await expect(page.getByRole('combobox', { name: 'Flights from OMA to DEN' })).toHaveValue('I1');
-    await expect(page.getByRole('region', { name: 'Flight inspector' })
-      .getByText('No recovery seats', { exact: true })).toBeVisible();
+  }
+
+  test('OMA label, marker and plotted leg work before and after recovery', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const airport = page.getByRole('button', { name: 'OMA · Omaha' });
+    const route = page.getByRole('button', { name: 'OMA to DEN, 1 leg, operating with no recovery seats' });
+    const omaFlights = page.getByRole('combobox', { name: 'Flights at OMA · Omaha' });
+    const plottedFlight = page.getByRole('combobox', { name: 'Flights from OMA to DEN' });
+
+    for (const recovered of [false, true]) {
+      if (recovered) await run(page);
+      await tapCenter(page, airport.locator('.airport-code'));
+      await expect(omaFlights).toHaveValue('I1');
+      await tapRoute(page, route);
+      await expect(plottedFlight).toHaveValue('I1');
+      await tapCenter(page, airport.locator('.airport-dot'));
+      await expect(omaFlights).toHaveValue('I1');
+      await tapRoute(page, route);
+      await expect(plottedFlight).toHaveValue('I1');
+    }
   });
+
+  for (const width of [320, 390, 430]) {
+    test(`airport labels and routes are touch-selectable at ${width}px in every scenario`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      const map = page.getByRole('group', { name: 'Geographic flight network' });
+      for (const id of ['hub', 'abundant', 'competition', 'unreachable', 'greedy-trap', 'bts-replay']) {
+        if (id !== 'hub') await scenarioSelect(page).selectOption(id);
+        await expect(map).toBeVisible();
+        for (const recovered of [false, true]) {
+          if (recovered) {
+            await run(page);
+            await expect(page.getByRole('link', { name: 'View recovery results' })).toBeVisible();
+          }
+          for (const airport of await map.locator('.map-airport').all()) {
+            const name = await airport.getAttribute('aria-label');
+            const flights = page.getByRole('combobox', { name: `Flights at ${name}`, exact: true });
+            if (await flights.isVisible()) await page.getByRole('button', { name: 'Show all flights' }).click();
+            await tapCenter(page, airport.locator('.airport-code'));
+            await expect(flights, `${id} airport ${name}`).toBeVisible();
+          }
+          for (const route of await map.locator('.map-route').all()) {
+            const label = (await route.getAttribute('aria-label'))!;
+            await tapRoute(page, route, true);
+            await expect(page.getByRole('combobox', { name: `Flights from ${label.split(',')[0]}`, exact: true })).toBeVisible();
+            await expect(route, `${id} route ${label}`).toHaveAttribute('aria-pressed', 'true');
+          }
+        }
+      }
+    });
+  }
 });
 
 test('shows empty passenger and delay fields for a zero-demand response', async ({ page }) => {

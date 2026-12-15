@@ -34,7 +34,7 @@ type Props = {
   onAirport: (id: string) => void;
 };
 // Keep the short operating leg clear of the longer recovery and disruption curves.
-const lanes = { disrupted: -1.1, available: 0.85, assigned: 1.65, itinerary: 2.45, 'no-seats': 4.8 };
+const lanes = { disrupted: -1.1, available: 0.5, assigned: 1.75, itinerary: 3, 'no-seats': 4.8 };
 type RouteState = keyof typeof lanes;
 const routeLabels: Record<RouteState, string> = {
   'no-seats': 'operating with no recovery seats', disrupted: 'canceled or diverted',
@@ -76,7 +76,8 @@ export function Network({ flights, allocation, itinerary, flightId, airport, onF
         const [x, y] = projection(airports[first.origin].coordinates)!;
         const [endX, endY] = projection(airports[first.destination].coordinates)!;
         const mx = (x + endX) / 2;
-        const my = (y + endY) / 2 - Math.max(14, Math.abs(endX - x) * 0.10) * lanes[status];
+        const bend = Math.max(status === 'no-seats' ? 14 : 46, Math.abs(endX - x) * 0.10);
+        const my = (y + endY) / 2 - bend * lanes[status];
         const selected = legs.some((f) => f.id === flightId);
         const curve = `M${x},${y} Q${mx},${my} ${endX},${endY}`;
         const midpoint = [(mx * 2 + x + endX) / 4, (my * 2 + y + endY) / 4];
