@@ -54,6 +54,16 @@ Open the [interactive API documentation](http://127.0.0.1:8000/docs).
 
 For example, post `{"strategy":"both","candidate_limit":25,"time_limit_s":5}` to `/scenarios/greedy-trap/recover` in the API docs. An empty object uses those defaults. The other strategy values are `greedy` and `optimized`. Both strategies share a single route-generation pass. GitHub Actions runs the fixture-based suite on Linux, builds the image and loads the bundled scenarios inside it.
 
+## Scalability benchmark
+
+Milestone 3 measures the existing recovery engine on 48 paired runs across seeded synthetic networks. At 500 passengers and 200 flights with moderate seat scarcity and a three-second budget, CP-SAT recovered **16–42 more passengers** across the three seeds, a gain of **3.2–8.4 percentage points**. At 5,000 passengers and 1,000 flights, both strategies recovered a median of **2,876 passengers**. The largest runs returned the greedy fallback, with a median paired runtime of **3.16 seconds** and peak working set of **319 MiB**. The validator accepted all 96 allocations.
+
+```sh
+uv run --locked python -m reroute.benchmark --suite --repeat 2 > benchmark-results.json
+```
+
+[Benchmark report and methodology](docs/benchmark.md) · [All raw results](docs/benchmark-results.json)
+
 ## Historical data and replay
 
 Run `uv run python -m reroute.ingest` to verify and import the official December 2022 BTS Reporting Carrier On-Time Performance ZIP into `data/flights.duckdb`. The month contained 557,095 flights and 30,582 cancellations. The three-airport subset contains 3,371 flights, including 225 canceled and two diverted. The raw archive and local database stay under the ignored data directory. The API reads an offline projection produced by the same importer. [Source, SHA-256, time zones and reproducible extraction](docs/data.md)
@@ -73,4 +83,4 @@ The HTTP layer delegates to `reroute.recovery.run`. The evaluation CLI calls the
 
 Both strategies recovered all five simulated passengers in the historical replay, with 802 total minutes of arrival delay. In the synthetic hub disruption, CP-SAT recovered four of five people versus three for greedy. Mean delay increased from 133.3 to 152.5 minutes while recovering the extra passenger. The evaluation includes ties, unreachable passengers and runtime for each strategy. [All six scenario comparisons](docs/evaluation.md)
 
-All passenger demand, original bookings, seat availability and booking policies are synthetic. Each passenger can travel independently, so parties can split. Any carrier may accept any passenger. A uniform connection threshold represents transfer time. Commercial agreements, terminal-specific transfers, real-time disruption notices and live seat inventory are outside this model. The six small cases demonstrate correctness and trade-offs. Larger-scale benchmarking is planned for Milestone 3.
+All passenger demand, original bookings, seat availability and booking policies are synthetic. Each passenger can travel independently, so parties can split. Any carrier may accept any passenger. A uniform connection threshold represents transfer time. Commercial agreements, terminal-specific transfers, real-time disruption notices and live seat inventory are outside this model. The six small cases demonstrate correctness and trade-offs. The scalability benchmark uses separate seeded synthetic workloads.
