@@ -1,0 +1,18 @@
+Flight replay
+U.S. Department of Transportation, Bureau of Transportation Statistics.
+Reporting Carrier On-Time Performance (1987-present), December 2022.
+Subset: 20 Denver to Las Vegas records dated December 23.
+https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ
+
+Airport coordinates and time zones
+Selected factual fields from OpenFlights airport records.
+https://github.com/jpatokal/openflights/blob/2e38b7b630b1ad1341e36357ede6eb8b8247d544/data/airports.dat
+The OpenFlights database is distributed under the Open Database License.
+https://openflights.org/data
+https://opendatacommons.org/licenses/odbl/1-0/
+Underlying OurAirports data is released to the public domain.
+https://ourairports.com/data/
+
+State boundaries
+U.S. Census Bureau cartographic boundaries, redistributed via us-atlas.
+See us-atlas.txt for the redistribution notice.

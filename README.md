@@ -1,6 +1,20 @@
 # Reroute
 Reroute finds replacement itineraries after flight cancellations and allocates limited seats across passengers. In the two-passenger example, the first passenger can take either Chicago departure. Giving them the later one saves the only New York connection for the second passenger. Greedy recovers one passenger and global optimization recovers both.
 
+[Desktop comparison](docs/dashboard-desktop.png) · [Mobile workspace](docs/dashboard-mobile.png)
+
+![Denver hub recovery comparison and flight inspector](docs/dashboard-desktop.png)
+
+## Scalability benchmark
+
+Milestone 3 measures the existing recovery engine on 48 paired runs across seeded synthetic networks. At 500 passengers and 200 flights with moderate seat scarcity and a three-second budget, CP-SAT recovered **16–42 more passengers** across the three seeds, a gain of **3.2–8.4 percentage points**. At 5,000 passengers and 1,000 flights, both strategies recovered a median of **2,876 passengers**. The largest runs returned the greedy fallback, with a median paired runtime of **3.16 seconds** and peak working set of **319 MiB**. The validator accepted all 96 allocations.
+
+```sh
+uv run --locked python -m reroute.benchmark --suite --repeat 2 > benchmark-results.json
+```
+
+[Benchmark report and methodology](docs/benchmark.md) · [All raw results](docs/benchmark-results.json)
+
 ## Run the dashboard
 
 ```sh
@@ -10,9 +24,11 @@ docker run --rm -p 127.0.0.1:8000:8000 reroute
 
 Open [Reroute on localhost](http://127.0.0.1:8000/). Choose a scenario and run **Compare both**, then use **View recovery results** to jump to the comparison. Select a strategy in the table to switch the displayed allocation. Select a passenger to highlight all legs in their recovery itinerary. The flight inspector shows individual flights, remaining synthetic seats and the passengers sharing each leg. Selecting an airport or route filters its flight menu.
 
-[Desktop comparison](docs/dashboard-desktop.png) · [Mobile workspace](docs/dashboard-mobile.png)
+## Architecture
 
-![Denver hub recovery comparison and flight inspector](docs/dashboard-desktop.png)
+React, TypeScript, Vite and Tailwind provide the dashboard. FastAPI serves the production bundle and recovery API from one container. Python indexes scheduled legs as a time-dependent graph, generates one candidate set for both strategies, and compares greedy allocation with OR-Tools CP-SAT. An independent validator checks assignments against the original schedules and capacities. DuckDB stores the historical import for local analysis, while deployed startup reads the bundled replay fixture.
+
+[Render deployment and measured resource use](docs/deployment.md) · [Publication and licensing audit](docs/publication-audit.md)
 
 ### Develop and test
 
@@ -53,16 +69,6 @@ Open the [interactive API documentation](http://127.0.0.1:8000/docs).
 | POST | `/scenarios/{id}/recover` | Assigned passenger-to-leg IDs, explicitly unassigned IDs, remaining seats, metrics and solver proofs |
 
 For example, post `{"strategy":"both","candidate_limit":25,"time_limit_s":5}` to `/scenarios/greedy-trap/recover` in the API docs. An empty object uses those defaults. The other strategy values are `greedy` and `optimized`. Both strategies share a single route-generation pass. GitHub Actions runs the fixture-based suite on Linux, builds the image and loads the bundled scenarios inside it.
-
-## Scalability benchmark
-
-Milestone 3 measures the existing recovery engine on 48 paired runs across seeded synthetic networks. At 500 passengers and 200 flights with moderate seat scarcity and a three-second budget, CP-SAT recovered **16–42 more passengers** across the three seeds, a gain of **3.2–8.4 percentage points**. At 5,000 passengers and 1,000 flights, both strategies recovered a median of **2,876 passengers**. The largest runs returned the greedy fallback, with a median paired runtime of **3.16 seconds** and peak working set of **319 MiB**. The validator accepted all 96 allocations.
-
-```sh
-uv run --locked python -m reroute.benchmark --suite --repeat 2 > benchmark-results.json
-```
-
-[Benchmark report and methodology](docs/benchmark.md) · [All raw results](docs/benchmark-results.json)
 
 ## Historical data and replay
 

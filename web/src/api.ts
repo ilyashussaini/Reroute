@@ -37,11 +37,15 @@ export async function request<T>(path: string, options: RequestInit): Promise<T>
     throw new Error('Backend unavailable. Check that FastAPI is running and try again.');
   }
   if (!response.ok) {
-    if (response.status === 422) {
+    if ([408, 413, 422, 429, 503].includes(response.status) &&
+        response.headers.get('content-type')?.includes('application/json')) {
       const body = await response.json();
-      const messages: string[] = body.detail.map((error: { loc: string[]; msg: string }) =>
-        error.loc.at(-1)?.replaceAll('_', ' ') + ' — ' + error.msg);
-      throw new Error(messages.join('. '));
+      if (typeof body.detail === 'string') throw new Error(body.detail);
+      if (response.status === 422 && Array.isArray(body.detail)) {
+        const messages: string[] = body.detail.map((error: { loc: string[]; msg: string }) =>
+          error.loc.at(-1)?.replaceAll('_', ' ') + ' — ' + error.msg);
+        throw new Error(messages.join('. '));
+      }
     }
     throw new Error(response.status >= 500
       ? 'Backend unavailable. Try again in a moment.'
