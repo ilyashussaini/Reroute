@@ -5,4 +5,16 @@
 !reroute/*.py
 !fixtures/
 !fixtures/**
+!web/
+!web/package*.json
+!web/index.html
+!web/tsconfig.json
+!web/vite.config.ts
+!web/src/**
+!web/public/**
+web/node_modules/
+web/dist/
+web/tests/
+web/test-results/
+web/playwright-report/
 **/__pycache__/

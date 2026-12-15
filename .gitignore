@@ -224,3 +224,7 @@ __marimo__/
 
 # Rebuildable BTS archive and local analytical database
 /data/
+/web/node_modules/
+/web/dist/
+/web/test-results/
+/web/playwright-report/
