@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { feature, mesh } from 'topojson-client';
 import states from 'us-atlas/states-10m.json';
 import type { Topology, GeometryCollection } from 'topojson-specification';
-import { available, type Allocation, type Flight } from './api';
+import { disruptedFlight, type Allocation, type Flight } from './api';
 
 const topology = states as unknown as Topology<{ states: GeometryCollection }>;
 const stateShapes = feature(topology, topology.objects.states);
@@ -33,8 +33,13 @@ type Props = {
   onFlight: (id: string) => void;
   onAirport: (id: string) => void;
 };
-const lanes = { disrupted: -1.1, available: 0.85, assigned: 1.65, itinerary: 2.45 };
+// Keep the short operating leg clear of the longer recovery and disruption curves.
+const lanes = { disrupted: -1.1, available: 0.85, assigned: 1.65, itinerary: 2.45, 'no-seats': 4.8 };
 type RouteState = keyof typeof lanes;
+const routeLabels: Record<RouteState, string> = {
+  'no-seats': 'operating with no recovery seats', disrupted: 'canceled or diverted',
+  available: 'available', assigned: 'used in recovery', itinerary: 'in selected itinerary',
+};
 
 export function Network({ flights, allocation, itinerary, flightId, airport, onFlight, onAirport }: Props) {
   const groups = new Map<string, { status: RouteState; flights: Flight[] }>();
@@ -45,7 +50,7 @@ export function Network({ flights, allocation, itinerary, flightId, airport, onF
     if (!airports[f.origin] || !airports[f.destination]) continue;
     const used = allocation ? f.seats - allocation.remaining_capacity[f.id] : 0;
     const status = itinerary.includes(f.id) ? 'itinerary'
-      : used > 0 ? 'assigned' : available(f) ? 'available' : 'disrupted';
+      : used > 0 ? 'assigned' : disruptedFlight(f) ? 'disrupted' : f.seats === 0 ? 'no-seats' : 'available';
     const key = [f.origin, f.destination, status].join('-');
     if (!groups.has(key)) groups.set(key, { flights: [], status });
     groups.get(key)!.flights.push(f);
@@ -79,7 +84,8 @@ export function Network({ flights, allocation, itinerary, flightId, airport, onF
         const used = legs.reduce((sum, leg) => sum + (allocation
           ? leg.seats - allocation.remaining_capacity[leg.id] : 0), 0);
         const utilization = allocation && capacity > 0 ? `${used}/${capacity} seats used` : '';
-        const label = `${first.origin} to ${first.destination}, ${legs.length} ${status} ${legs.length === 1 ? 'leg' : 'legs'}${utilization ? ', ' + utilization : ''}`;
+        const legCount = `${legs.length} ${legs.length === 1 ? 'leg' : 'legs'}`;
+        const label = `${first.origin} to ${first.destination}, ${legCount}, ${routeLabels[status]}${utilization ? ', ' + utilization : ''}`;
         return <g key={key} role="button" tabIndex={0} aria-label={label} aria-pressed={selected}
           data-highlighted={status === 'itinerary'} onClick={() => onFlight(first.id)}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onFlight(first.id); } }}
@@ -100,7 +106,7 @@ export function Network({ flights, allocation, itinerary, flightId, airport, onF
         transform={`translate(${x},${y})`} role="button" tabIndex={0}
         aria-label={`${code} · ${city(code)}`} aria-pressed={airport === code} onClick={() => onAirport(code)}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onAirport(code); } }}>
-        <circle r="22" fill="transparent" />
+        <circle className="airport-hit" r="22" fill="transparent" />
         <circle className="airport-ring" r="9" />
         <circle className="airport-dot" r="3" />
         <text className="airport-code" x="0" y="27" textAnchor="middle">{code}</text>

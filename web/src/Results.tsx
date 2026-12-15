@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Clock3, Route } from 'lucide-react';
-import { flightStatus, formatTime, minutesBetween, strategies, type Allocation, type Flight,
+import { flightStatus, formatTime, greedyFallback, minutesBetween, strategies, type Allocation, type Flight,
   type Metrics, type Recovery, type Scenario, type Strategy } from './api';
 
 const metricRows: [keyof Metrics, string, string?][] = [
@@ -12,14 +12,15 @@ const value = (n: number | null, unit = '') => n === null ? '—' :
   n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + unit;
 
 function proof(allocation: Allocation, strategy: Strategy) {
-  const { status, optimal } = allocation.solver;
+  const { status, optimal, phases } = allocation.solver;
   if (strategy === 'greedy') return 'Deterministic baseline';
-  if (optimal) return 'Optimal for retained routes';
+  if (optimal) return phases.length ? 'Optimal for retained routes' : 'Optimal · no eligible candidates';
   if (status === 'INFEASIBLE') return 'Solver reported infeasible';
   if (status === 'UNKNOWN' || status === 'FEASIBLE') {
-    return allocation.solver.phases.some((phase) => phase.objective === 'recover_passengers' && phase.status === 'OPTIMAL')
+    if (!phases.length) return 'Solver budget expired before search started';
+    return phases.some((phase) => phase.objective === 'recover_passengers' && phase.status === 'OPTIMAL')
       ? 'Recovery proven · delay unproven'
-      : 'Feasible incumbent · optimality unproven';
+      : 'Search ended · optimality unproven';
   }
   return 'Optimality unproven';
 }
@@ -59,8 +60,7 @@ export function Comparison({ report, strategy, onStrategy }: {
             <tr><th scope="row">Allocation runtime</th>{entries.map(([key, item]) => <td key={key}>{value(item.solver.runtime_s * 1000, ' ms')}</td>)}</tr>
             <tr><th scope="row">Solver status</th>{entries.map(([key, item]) => <td key={key} className="status-cell">
               <strong>{item.solver.status}</strong><small>{proof(item, key)}</small>
-              {key === 'optimized' && ['UNKNOWN', 'FEASIBLE'].includes(item.solver.status) &&
-                <small>Search ended before both objectives were proven. Time budget may have expired.</small>}
+              {greedyFallback(item, key) && <small>Assignments from greedy fallback</small>}
             </td>)}</tr>
           </tbody>
         </table>

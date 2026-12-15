@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('real comparison, keyboard map selection, timeline and shared seat capacity', async ({ page }) => {
-  await page.getByRole('button', { name: 'DEN to ORD, 2 available legs' }).press('Enter');
+  await page.getByRole('button', { name: 'DEN to ORD, 2 legs, available' }).press('Enter');
   const routeFlights = page.getByRole('combobox', { name: 'Flights from DEN to ORD' });
   await expect(routeFlights.locator('option')).toHaveText([
     'C1 · DEN → ORD', 'F1 · DEN → ORD', 'F2 · DEN → ORD',
@@ -68,6 +68,8 @@ test('every scenario runs, including the historical replay and unreachable fligh
   }
   await expect(metric(page, 'Mean arrival delay')).toHaveText(['—', '—']);
   await expect(page.getByText(/no eligible itinerary/)).toBeVisible();
+  await expect(page.getByText('Optimal · no eligible candidates')).toBeVisible();
+  await expect(page.getByText(/budget expired|greedy fallback/i)).toHaveCount(0);
 });
 
 test('validates controls and reports backend errors without keeping old results', async ({ page }) => {
@@ -118,10 +120,79 @@ test('real time-limit fallback and individual strategies', async ({ page }) => {
   await page.getByRole('spinbutton', { name: 'Solver limit (s)' }).fill('0.000000000001');
   const result = await run(page, 'Run CP-SAT');
   expect(result.results.optimized?.solver.optimal).toBe(false);
+  expect(result.results.optimized?.solver.assignment_source).toBe('greedy');
+  expect(result.results.optimized?.solver.phases).toEqual([]);
   await expect(page.getByText('UNKNOWN', { exact: true })).toBeVisible();
-  await expect(page.getByText(/Time budget may have expired/)).toBeVisible();
+  await expect(page.getByText('Solver budget expired before search started')).toBeVisible();
+  await expect(page.getByText('Assignments from greedy fallback')).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('showing Greedy fallback');
   await run(page, 'Run greedy');
   await expect(page.getByText('Deterministic baseline')).toBeVisible();
+});
+
+test('attributes an unfinished search and preserves a proven recovery objective', async ({ page }) => {
+  const url = '**/scenarios/hub/recover';
+  await page.route(url, async (route) => {
+    const response = await route.fetch();
+    const report: Recovery = await response.json();
+    const result = report.results.optimized!;
+    report.results.optimized = {
+      ...report.results.greedy!,
+      solver: { ...result.solver, status: 'UNKNOWN', optimal: false, assignment_source: 'greedy',
+        phases: [{ objective: 'recover_passengers', status: 'UNKNOWN' }] },
+    };
+    await route.fulfill({ response, json: report });
+  });
+  await run(page);
+  await expect(page.getByText('Search ended · optimality unproven')).toBeVisible();
+  await expect(page.getByText('Assignments from greedy fallback')).toBeVisible();
+  await page.unroute(url);
+  await page.route(url, async (route) => {
+    const response = await route.fetch();
+    const report: Recovery = await response.json();
+    const solver = report.results.optimized!.solver;
+    solver.status = 'UNKNOWN';
+    solver.optimal = false;
+    solver.phases[1].status = 'UNKNOWN';
+    await route.fulfill({ response, json: report });
+  });
+  await run(page);
+  await expect(page.getByText('Recovery proven · delay unproven')).toBeVisible();
+  await expect(page.getByText(/greedy fallback/i)).toHaveCount(0);
+});
+
+test('inspector availability follows the active strategy capacity', async ({ page }) => {
+  const flight = page.getByRole('combobox', { name: 'Flight leg' });
+  const inspector = page.getByRole('region', { name: 'Flight inspector' });
+  await expect(inspector.getByText('Canceled', { exact: true })).toBeVisible();
+  await flight.selectOption('F3');
+  await expect(inspector.getByText('Available for recovery')).toBeVisible();
+  await expect(inspector.getByText('1 remaining')).toBeVisible();
+  await run(page);
+  await expect(inspector.getByText('Fully allocated')).toBeVisible();
+  await expect(inspector.getByText('0 remaining')).toBeVisible();
+  await page.getByRole('button', { name: 'Greedy', exact: true }).click();
+  await expect(inspector.getByText('Available for recovery')).toBeVisible();
+  await expect(inspector.getByText('1 remaining')).toBeVisible();
+  await flight.selectOption('I1');
+  await expect(inspector.getByText('No recovery seats', { exact: true })).toBeVisible();
+});
+
+test.describe('touch routes', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('tapping the plotted OMA to DEN leg opens the operating flight', async ({ page }) => {
+    const route = page.getByRole('button', { name: 'OMA to DEN, 1 leg, operating with no recovery seats' });
+    await route.scrollIntoViewIfNeeded();
+    const point = await route.locator('path.route-hit').evaluate((path: SVGPathElement) => {
+      const midpoint = path.getPointAtLength(path.getTotalLength() / 2);
+      const { x, y } = midpoint.matrixTransform(path.getScreenCTM()!);
+      return { x, y };
+    });
+    await page.touchscreen.tap(point.x, point.y);
+    await expect(page.getByRole('combobox', { name: 'Flights from OMA to DEN' })).toHaveValue('I1');
+    await expect(page.getByRole('region', { name: 'Flight inspector' })
+      .getByText('No recovery seats', { exact: true })).toBeVisible();
+  });
 });
 
 test('shows empty passenger and delay fields for a zero-demand response', async ({ page }) => {

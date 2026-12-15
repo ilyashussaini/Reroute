@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, GitCompareArrows, MapPin, Plane, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { available, flightStatus, formatTime, names, request, strategies,
+import { available, disruptedFlight, flightStatus, formatTime, greedyFallback, names, request, strategies,
   type Recovery, type Scenario, type Strategy, type Summary } from './api';
 import { city, Network } from './Network';
 import { Comparison, Workspace } from './Results';
@@ -100,14 +100,16 @@ function Dashboard() {
   }
 
   const allocation = report?.results[strategy];
+  const allocationLabel = allocation && greedyFallback(allocation, strategy)
+    ? 'Greedy fallback' : strategies[strategy];
   const chosenPath = allocation?.assignments[passengerId] ?? [];
   const flight = scenario?.flights.find((f) => f.id === flightId);
   const remaining = flight ? allocation?.remaining_capacity[flight.id] ?? flight.seats : 0;
   const used = (flight?.seats ?? 0) - remaining;
   const shared = Object.entries(allocation?.assignments ?? {}).filter(([, legs]) => legs.includes(flightId));
   const affected = scenario?.passengers.length ?? 0;
-  const disrupted = scenario?.flights.filter((f) => f.canceled || f.diverted).length ?? 0;
-  const alternatives = scenario?.flights.filter(available).length ?? 0;
+  const disrupted = scenario?.flights.filter(disruptedFlight).length ?? 0;
+  const alternatives = scenario?.flights.filter((f) => available(f)).length ?? 0;
   const flightOptions = scenario?.flights.filter((f) => {
     if (routeSelected && flight) return f.origin === flight.origin && f.destination === flight.destination;
     return !airport || f.origin === airport || f.destination === airport;
@@ -166,7 +168,7 @@ function Dashboard() {
       </form>
       <div className="feedback">
         <span role="status">{pending ? 'Running recovery…' : report
-          ? `Recovery complete · showing ${strategies[strategy]}` : ''}</span>
+          ? `Recovery complete · showing ${allocationLabel}` : ''}</span>
         {report && <a href="#comparison-title">View recovery results <ArrowRight size={13} aria-hidden /></a>}
       </div>
       {error && <p className="alert" role="alert">{error}</p>}
@@ -184,14 +186,15 @@ function Dashboard() {
             </div>
             <div className="legend">
               <span><i className="swatch available" />Available</span>
-              <span><i className="swatch disrupted" />Unavailable</span>
+              <span><i className="swatch disrupted" />Canceled or diverted</span>
+              <span><i className="swatch no-seats" />Operating · no recovery seats</span>
               <span><i className="swatch assigned" />Used in recovery</span>
               <span><i className="swatch itinerary" />Selected itinerary</span>
             </div>
           </section>
           <section className="panel inspector" aria-labelledby="flight-title">
             <div className="panel-title"><h2 id="flight-title">Flight inspector</h2>
-              {allocation && <span className="caption">{strategies[strategy]}</span>}</div>
+              {allocation && <span className="caption">{allocationLabel}</span>}</div>
             <div className="inspector-body">
               <label className="field">{airport ? `Flights at ${airport} · ${city(airport)}`
                 : routeSelected && flight ? `Flights from ${flight.origin} to ${flight.destination}` : 'Flight leg'}
@@ -206,7 +209,8 @@ function Dashboard() {
               }}>Show all flights</button>}
               {flight && <>
                 <div className="flight-heading"><div className="flight-id mono" title={flight.id}>{flight.id}</div>
-                  <span className={`flight-status ${available(flight) ? 'success' : 'amber'}`}>{flightStatus(flight)}</span></div>
+                  <span className={`flight-status ${available(flight, remaining) ? 'success'
+                    : disruptedFlight(flight) ? 'amber' : 'caption'}`}>{flightStatus(flight, remaining)}</span></div>
                 <div className="flight-route">
                   <div><strong>{flight.origin}</strong><small>{city(flight.origin)}</small></div>
                   <ArrowRight size={20} aria-hidden />

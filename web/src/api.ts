@@ -20,7 +20,8 @@ export type Metrics = {
 export type Allocation = {
   assignments: Record<string, string[]>; unassigned: string[]; remaining_capacity: Record<string, number>;
   metrics: Metrics;
-  solver: { status: string; optimal: boolean; runtime_s: number; recovery_upper_bound: number | null;
+  solver: { status: string; optimal: boolean; assignment_source: 'greedy' | 'cp_sat';
+    runtime_s: number; recovery_upper_bound: number | null;
     delay_lower_bound_minutes: number | null; phases: { objective: string; status: string }[] };
 };
 export type Recovery = {
@@ -59,6 +60,11 @@ export const formatTime = (value: string) => new Intl.DateTimeFormat('en-GB', {
 }).format(new Date(value)).replace(',', '');
 export const minutesBetween = (start: string, end: string) =>
   (Date.parse(end) - Date.parse(start)) / 60_000;
-export const available = (flight: Flight) => !flight.canceled && !flight.diverted && flight.seats > 0;
-export const flightStatus = (flight: Flight) => flight.canceled ? 'Canceled'
-  : flight.diverted ? 'Diverted' : flight.seats ? 'Available for recovery' : 'No recovery seats';
+export const disruptedFlight = (flight: Flight) => flight.canceled || flight.diverted;
+export const available = (flight: Flight, remaining = flight.seats) => !disruptedFlight(flight) && remaining > 0;
+export const flightStatus = (flight: Flight, remaining = flight.seats) => flight.canceled ? 'Canceled'
+  : flight.diverted ? 'Diverted' : flight.seats === 0 ? 'No recovery seats'
+  : remaining === 0 ? 'Fully allocated' : 'Available for recovery';
+
+export const greedyFallback = (allocation: Allocation, strategy: Strategy) =>
+  strategy === 'optimized' && !allocation.solver.optimal && allocation.solver.assignment_source === 'greedy';
