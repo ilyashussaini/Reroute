@@ -1,0 +1,4406 @@
+{
+  "started_at_utc": "2026-12-15T05:53:18.509524+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900K",
+    "logical_cpus": 24,
+    "python": "3.12.13",
+    "dependencies": {
+      "ortools": "9.15.6755",
+      "pydantic": "2.14.4",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "protobuf": "6.33.6"
+    },
+    "solver_workers": 1,
+    "peak_memory_method": "Windows K32GetProcessMemoryInfo PeakWorkingSetSize"
+  },
+  "runs": [
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-100-50-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 100,
+      "flights": 50,
+      "airports": 8,
+      "canceled_flights": 8,
+      "original_connecting_bookings": 24,
+      "recovery_seats": 133,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 200,
+        "mean": 2.0,
+        "max": 5,
+        "zero": 32,
+        "at_limit": 0
+      },
+      "route_generation_s": 0.0002615000121295452,
+      "end_to_end_s": 0.035020499999518506,
+      "peak_process_bytes": 94486528,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 16,
+            "unassigned": 84,
+            "recovery_percent": 16.0,
+            "mean_delay_minutes": 215.5625,
+            "p95_delay_minutes": 429.0,
+            "total_delay_minutes": 3449.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 16,
+            "total_delay_minutes": 3449.0,
+            "runtime_s": 0.00016229999891947955
+          },
+          "direct_assignments": 7,
+          "connecting_assignments": 9,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 17,
+            "unassigned": 83,
+            "recovery_percent": 17.0,
+            "mean_delay_minutes": 170.64705882352942,
+            "p95_delay_minutes": 309.0,
+            "total_delay_minutes": 2901.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 17.0,
+                "best_bound": 17.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 2901.0,
+                "best_bound": 2901.0
+              }
+            ],
+            "recovery_upper_bound": 17,
+            "delay_lower_bound_minutes": 2901.0,
+            "recovered": 17,
+            "total_delay_minutes": 2901.0,
+            "runtime_s": 0.03443369999877177
+          },
+          "direct_assignments": 11,
+          "connecting_assignments": 6,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 1,
+        "percentage_points": 1.0,
+        "relative_percent": 6.25
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-100-50-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 100,
+      "flights": 50,
+      "airports": 8,
+      "canceled_flights": 8,
+      "original_connecting_bookings": 24,
+      "recovery_seats": 133,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 200,
+        "mean": 2.0,
+        "max": 5,
+        "zero": 32,
+        "at_limit": 0
+      },
+      "route_generation_s": 0.0002570000069681555,
+      "end_to_end_s": 0.025524299999233335,
+      "peak_process_bytes": 94470144,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 16,
+            "unassigned": 84,
+            "recovery_percent": 16.0,
+            "mean_delay_minutes": 215.5625,
+            "p95_delay_minutes": 429.0,
+            "total_delay_minutes": 3449.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 16,
+            "total_delay_minutes": 3449.0,
+            "runtime_s": 0.00016480000340379775
+          },
+          "direct_assignments": 7,
+          "connecting_assignments": 9,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 17,
+            "unassigned": 83,
+            "recovery_percent": 17.0,
+            "mean_delay_minutes": 170.64705882352942,
+            "p95_delay_minutes": 309.0,
+            "total_delay_minutes": 2901.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 17.0,
+                "best_bound": 17.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 2901.0,
+                "best_bound": 2901.0
+              }
+            ],
+            "recovery_upper_bound": 17,
+            "delay_lower_bound_minutes": 2901.0,
+            "recovered": 17,
+            "total_delay_minutes": 2901.0,
+            "runtime_s": 0.024926799989771098
+          },
+          "direct_assignments": 11,
+          "connecting_assignments": 6,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 1,
+        "percentage_points": 1.0,
+        "relative_percent": 6.25
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-100-50-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 100,
+      "flights": 50,
+      "airports": 8,
+      "canceled_flights": 8,
+      "original_connecting_bookings": 32,
+      "recovery_seats": 134,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 169,
+        "mean": 1.69,
+        "max": 5,
+        "zero": 20,
+        "at_limit": 0
+      },
+      "route_generation_s": 0.00023019999207463115,
+      "end_to_end_s": 0.024569699991843663,
+      "peak_process_bytes": 94310400,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 26,
+            "unassigned": 74,
+            "recovery_percent": 26.0,
+            "mean_delay_minutes": 166.46153846153845,
+            "p95_delay_minutes": 412.0,
+            "total_delay_minutes": 4328.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 26,
+            "total_delay_minutes": 4328.0,
+            "runtime_s": 0.00014209999062586576
+          },
+          "direct_assignments": 11,
+          "connecting_assignments": 15,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 28,
+            "unassigned": 72,
+            "recovery_percent": 28.0,
+            "mean_delay_minutes": 150.0,
+            "p95_delay_minutes": 412.0,
+            "total_delay_minutes": 4200.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 28.0,
+                "best_bound": 28.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 4200.0,
+                "best_bound": 4200.0
+              }
+            ],
+            "recovery_upper_bound": 28,
+            "delay_lower_bound_minutes": 4200.0,
+            "recovered": 28,
+            "total_delay_minutes": 4200.0,
+            "runtime_s": 0.024014199996599928
+          },
+          "direct_assignments": 19,
+          "connecting_assignments": 9,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 2,
+        "percentage_points": 2.0,
+        "relative_percent": 7.6923076923076925
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-100-50-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 100,
+      "flights": 50,
+      "airports": 8,
+      "canceled_flights": 8,
+      "original_connecting_bookings": 32,
+      "recovery_seats": 134,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 169,
+        "mean": 1.69,
+        "max": 5,
+        "zero": 20,
+        "at_limit": 0
+      },
+      "route_generation_s": 0.00023970000620465726,
+      "end_to_end_s": 0.02384919999167323,
+      "peak_process_bytes": 94629888,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 26,
+            "unassigned": 74,
+            "recovery_percent": 26.0,
+            "mean_delay_minutes": 166.46153846153845,
+            "p95_delay_minutes": 412.0,
+            "total_delay_minutes": 4328.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 26,
+            "total_delay_minutes": 4328.0,
+            "runtime_s": 0.00014180000289343297
+          },
+          "direct_assignments": 11,
+          "connecting_assignments": 15,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 28,
+            "unassigned": 72,
+            "recovery_percent": 28.0,
+            "mean_delay_minutes": 150.0,
+            "p95_delay_minutes": 412.0,
+            "total_delay_minutes": 4200.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 28.0,
+                "best_bound": 28.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 4200.0,
+                "best_bound": 4200.0
+              }
+            ],
+            "recovery_upper_bound": 28,
+            "delay_lower_bound_minutes": 4200.0,
+            "recovered": 28,
+            "total_delay_minutes": 4200.0,
+            "runtime_s": 0.02328809999744408
+          },
+          "direct_assignments": 19,
+          "connecting_assignments": 9,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 2,
+        "percentage_points": 2.0,
+        "relative_percent": 7.6923076923076925
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-100-50-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 100,
+      "flights": 50,
+      "airports": 8,
+      "canceled_flights": 8,
+      "original_connecting_bookings": 20,
+      "recovery_seats": 125,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 42,
+        "mean": 0.42,
+        "max": 2,
+        "zero": 62,
+        "at_limit": 0
+      },
+      "route_generation_s": 0.00014740000187885016,
+      "end_to_end_s": 0.015432900006999262,
+      "peak_process_bytes": 92909568,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 12,
+            "unassigned": 88,
+            "recovery_percent": 12.0,
+            "mean_delay_minutes": 151.75,
+            "p95_delay_minutes": 316.0,
+            "total_delay_minutes": 1821.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 12,
+            "total_delay_minutes": 1821.0,
+            "runtime_s": 5.5800002883188426e-05
+          },
+          "direct_assignments": 10,
+          "connecting_assignments": 2,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 12,
+            "unassigned": 88,
+            "recovery_percent": 12.0,
+            "mean_delay_minutes": 99.33333333333333,
+            "p95_delay_minutes": 316.0,
+            "total_delay_minutes": 1192.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 12.0,
+                "best_bound": 12.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 1192.0,
+                "best_bound": 1192.0
+              }
+            ],
+            "recovery_upper_bound": 12,
+            "delay_lower_bound_minutes": 1192.0,
+            "recovered": 12,
+            "total_delay_minutes": 1192.0,
+            "runtime_s": 0.015082600002642721
+          },
+          "direct_assignments": 10,
+          "connecting_assignments": 2,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-100-50-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 100,
+      "flights": 50,
+      "airports": 8,
+      "canceled_flights": 8,
+      "original_connecting_bookings": 20,
+      "recovery_seats": 125,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 42,
+        "mean": 0.42,
+        "max": 2,
+        "zero": 62,
+        "at_limit": 0
+      },
+      "route_generation_s": 0.00014540000120177865,
+      "end_to_end_s": 0.006387800007360056,
+      "peak_process_bytes": 93130752,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 12,
+            "unassigned": 88,
+            "recovery_percent": 12.0,
+            "mean_delay_minutes": 151.75,
+            "p95_delay_minutes": 316.0,
+            "total_delay_minutes": 1821.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 12,
+            "total_delay_minutes": 1821.0,
+            "runtime_s": 5.329999839887023e-05
+          },
+          "direct_assignments": 10,
+          "connecting_assignments": 2,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 100,
+            "recovered": 12,
+            "unassigned": 88,
+            "recovery_percent": 12.0,
+            "mean_delay_minutes": 99.33333333333333,
+            "p95_delay_minutes": 316.0,
+            "total_delay_minutes": 1192.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 12.0,
+                "best_bound": 12.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 1192.0,
+                "best_bound": 1192.0
+              }
+            ],
+            "recovery_upper_bound": 12,
+            "delay_lower_bound_minutes": 1192.0,
+            "recovered": 12,
+            "total_delay_minutes": 1192.0,
+            "runtime_s": 0.006047899994882755
+          },
+          "direct_assignments": 10,
+          "connecting_assignments": 2,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 647,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.003485900000669062,
+      "end_to_end_s": 3.0117777999985265,
+      "peak_process_bytes": 130138112,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.0051746000099228695
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 273,
+            "unassigned": 227,
+            "recovery_percent": 54.6,
+            "mean_delay_minutes": 657.1318681318681,
+            "p95_delay_minutes": 1292.0,
+            "total_delay_minutes": 179397.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 273.0,
+                "best_bound": 273.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 273,
+            "delay_lower_bound_minutes": null,
+            "recovered": 273,
+            "total_delay_minutes": 179397.0,
+            "runtime_s": 3.00197759999719
+          },
+          "direct_assignments": 159,
+          "connecting_assignments": 114,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 19,
+        "percentage_points": 3.8,
+        "relative_percent": 7.480314960629921
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 647,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0035475000040605664,
+      "end_to_end_s": 3.018232199989143,
+      "peak_process_bytes": 130506752,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.004968599998392165
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 273,
+            "unassigned": 227,
+            "recovery_percent": 54.6,
+            "mean_delay_minutes": 657.1318681318681,
+            "p95_delay_minutes": 1292.0,
+            "total_delay_minutes": 179397.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 273.0,
+                "best_bound": 273.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 273,
+            "delay_lower_bound_minutes": null,
+            "recovered": 273,
+            "total_delay_minutes": 179397.0,
+            "runtime_s": 3.0085873999923933
+          },
+          "direct_assignments": 159,
+          "connecting_assignments": 114,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 19,
+        "percentage_points": 3.8,
+        "relative_percent": 7.480314960629921
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 642,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004221600000164472,
+      "end_to_end_s": 3.020010899999761,
+      "peak_process_bytes": 132812800,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.0056607000005897135
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 247,
+            "unassigned": 253,
+            "recovery_percent": 49.4,
+            "mean_delay_minutes": 648.4736842105264,
+            "p95_delay_minutes": 1148.0,
+            "total_delay_minutes": 160173.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 247.0,
+                "best_bound": 247.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 247,
+            "delay_lower_bound_minutes": null,
+            "recovered": 247,
+            "total_delay_minutes": 160173.0,
+            "runtime_s": 3.0088808000000427
+          },
+          "direct_assignments": 118,
+          "connecting_assignments": 129,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 42,
+        "percentage_points": 8.4,
+        "relative_percent": 20.48780487804878
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 642,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.005058499998995103,
+      "end_to_end_s": 3.0214865999878384,
+      "peak_process_bytes": 132648960,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.005581400007940829
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 247,
+            "unassigned": 253,
+            "recovery_percent": 49.4,
+            "mean_delay_minutes": 648.4736842105264,
+            "p95_delay_minutes": 1148.0,
+            "total_delay_minutes": 160173.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 247.0,
+                "best_bound": 247.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 247,
+            "delay_lower_bound_minutes": null,
+            "recovered": 247,
+            "total_delay_minutes": 160173.0,
+            "runtime_s": 3.0096694999956526
+          },
+          "direct_assignments": 118,
+          "connecting_assignments": 129,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 42,
+        "percentage_points": 8.4,
+        "relative_percent": 20.48780487804878
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 651,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.0036985000042477623,
+      "end_to_end_s": 3.015463900010218,
+      "peak_process_bytes": 126705664,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0031098000035854056
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 227,
+            "unassigned": 273,
+            "recovery_percent": 45.4,
+            "mean_delay_minutes": 535.7709251101321,
+            "p95_delay_minutes": 1124.0,
+            "total_delay_minutes": 121620.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 227.0,
+                "best_bound": 227.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "FEASIBLE",
+                "value": 121620.0,
+                "best_bound": 82866.0
+              }
+            ],
+            "recovery_upper_bound": 227,
+            "delay_lower_bound_minutes": 82866.0,
+            "recovered": 227,
+            "total_delay_minutes": 121620.0,
+            "runtime_s": 3.0076327999995556
+          },
+          "direct_assignments": 110,
+          "connecting_assignments": 117,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 16,
+        "percentage_points": 3.2,
+        "relative_percent": 7.5829383886255926
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 651,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.0037130999990040436,
+      "end_to_end_s": 3.0140901999984635,
+      "peak_process_bytes": 126828544,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0031759999983478338
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 227,
+            "unassigned": 273,
+            "recovery_percent": 45.4,
+            "mean_delay_minutes": 535.7709251101321,
+            "p95_delay_minutes": 1124.0,
+            "total_delay_minutes": 121620.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 227.0,
+                "best_bound": 227.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "FEASIBLE",
+                "value": 121620.0,
+                "best_bound": 82866.0
+              }
+            ],
+            "recovery_upper_bound": 227,
+            "delay_lower_bound_minutes": 82866.0,
+            "recovered": 227,
+            "total_delay_minutes": 121620.0,
+            "runtime_s": 3.006177799994475
+          },
+          "direct_assignments": 110,
+          "connecting_assignments": 117,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 16,
+        "percentage_points": 3.2,
+        "relative_percent": 7.5829383886255926
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-1000-500-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 1000,
+      "flights": 500,
+      "airports": 8,
+      "canceled_flights": 75,
+      "original_connecting_bookings": 296,
+      "recovery_seats": 1279,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 21661,
+        "mean": 21.661,
+        "max": 25,
+        "zero": 44,
+        "at_limit": 780
+      },
+      "route_generation_s": 0.012683799999649636,
+      "end_to_end_s": 3.057192699998268,
+      "peak_process_bytes": 166236160,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 533,
+            "unassigned": 467,
+            "recovery_percent": 53.3,
+            "mean_delay_minutes": 522.9305816135085,
+            "p95_delay_minutes": 1144.0,
+            "total_delay_minutes": 278722.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 533,
+            "total_delay_minutes": 278722.0,
+            "runtime_s": 0.012958599996636622
+          },
+          "direct_assignments": 285,
+          "connecting_assignments": 248,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 533,
+            "unassigned": 467,
+            "recovery_percent": 53.3,
+            "mean_delay_minutes": 522.9305816135085,
+            "p95_delay_minutes": 1144.0,
+            "total_delay_minutes": 278722.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 533.0,
+                "best_bound": 730.0
+              }
+            ],
+            "recovery_upper_bound": 730,
+            "delay_lower_bound_minutes": null,
+            "recovered": 533,
+            "total_delay_minutes": 278722.0,
+            "runtime_s": 3.0284974000096554
+          },
+          "direct_assignments": 285,
+          "connecting_assignments": 248,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-1000-500-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 1000,
+      "flights": 500,
+      "airports": 8,
+      "canceled_flights": 75,
+      "original_connecting_bookings": 296,
+      "recovery_seats": 1279,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 21661,
+        "mean": 21.661,
+        "max": 25,
+        "zero": 44,
+        "at_limit": 780
+      },
+      "route_generation_s": 0.012725100008537993,
+      "end_to_end_s": 3.0587462999974377,
+      "peak_process_bytes": 165675008,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 533,
+            "unassigned": 467,
+            "recovery_percent": 53.3,
+            "mean_delay_minutes": 522.9305816135085,
+            "p95_delay_minutes": 1144.0,
+            "total_delay_minutes": 278722.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 533,
+            "total_delay_minutes": 278722.0,
+            "runtime_s": 0.013281799998367205
+          },
+          "direct_assignments": 285,
+          "connecting_assignments": 248,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 533,
+            "unassigned": 467,
+            "recovery_percent": 53.3,
+            "mean_delay_minutes": 522.9305816135085,
+            "p95_delay_minutes": 1144.0,
+            "total_delay_minutes": 278722.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 533.0,
+                "best_bound": 730.0
+              }
+            ],
+            "recovery_upper_bound": 730,
+            "delay_lower_bound_minutes": null,
+            "recovered": 533,
+            "total_delay_minutes": 278722.0,
+            "runtime_s": 3.0301359000004595
+          },
+          "direct_assignments": 285,
+          "connecting_assignments": 248,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-1000-500-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 1000,
+      "flights": 500,
+      "airports": 8,
+      "canceled_flights": 75,
+      "original_connecting_bookings": 301,
+      "recovery_seats": 1272,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 22580,
+        "mean": 22.58,
+        "max": 25,
+        "zero": 35,
+        "at_limit": 850
+      },
+      "route_generation_s": 0.014104299989412539,
+      "end_to_end_s": 3.061669600007008,
+      "peak_process_bytes": 174346240,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 526,
+            "unassigned": 474,
+            "recovery_percent": 52.6,
+            "mean_delay_minutes": 548.3174904942965,
+            "p95_delay_minutes": 1280.0,
+            "total_delay_minutes": 288415.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 526,
+            "total_delay_minutes": 288415.0,
+            "runtime_s": 0.014006000012159348
+          },
+          "direct_assignments": 270,
+          "connecting_assignments": 256,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 526,
+            "unassigned": 474,
+            "recovery_percent": 52.6,
+            "mean_delay_minutes": 547.7794676806084,
+            "p95_delay_minutes": 1280.0,
+            "total_delay_minutes": 288132.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 526.0,
+                "best_bound": 700.0
+              }
+            ],
+            "recovery_upper_bound": 700,
+            "delay_lower_bound_minutes": null,
+            "recovered": 526,
+            "total_delay_minutes": 288132.0,
+            "runtime_s": 3.0310143000097014
+          },
+          "direct_assignments": 271,
+          "connecting_assignments": 255,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-1000-500-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 1000,
+      "flights": 500,
+      "airports": 8,
+      "canceled_flights": 75,
+      "original_connecting_bookings": 301,
+      "recovery_seats": 1272,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 22580,
+        "mean": 22.58,
+        "max": 25,
+        "zero": 35,
+        "at_limit": 850
+      },
+      "route_generation_s": 0.01419289999466855,
+      "end_to_end_s": 3.0581978999980493,
+      "peak_process_bytes": 174960640,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 526,
+            "unassigned": 474,
+            "recovery_percent": 52.6,
+            "mean_delay_minutes": 548.3174904942965,
+            "p95_delay_minutes": 1280.0,
+            "total_delay_minutes": 288415.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 526,
+            "total_delay_minutes": 288415.0,
+            "runtime_s": 0.013875100004952401
+          },
+          "direct_assignments": 270,
+          "connecting_assignments": 256,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 526,
+            "unassigned": 474,
+            "recovery_percent": 52.6,
+            "mean_delay_minutes": 547.7794676806084,
+            "p95_delay_minutes": 1280.0,
+            "total_delay_minutes": 288132.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 526.0,
+                "best_bound": 700.0
+              }
+            ],
+            "recovery_upper_bound": 700,
+            "delay_lower_bound_minutes": null,
+            "recovered": 526,
+            "total_delay_minutes": 288132.0,
+            "runtime_s": 3.0275483000004897
+          },
+          "direct_assignments": 271,
+          "connecting_assignments": 255,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-1000-500-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 1000,
+      "flights": 500,
+      "airports": 8,
+      "canceled_flights": 75,
+      "original_connecting_bookings": 343,
+      "recovery_seats": 1295,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 21246,
+        "mean": 21.246,
+        "max": 25,
+        "zero": 31,
+        "at_limit": 780
+      },
+      "route_generation_s": 0.014414999997825362,
+      "end_to_end_s": 3.058835400006501,
+      "peak_process_bytes": 169091072,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 554,
+            "unassigned": 446,
+            "recovery_percent": 55.4,
+            "mean_delay_minutes": 515.9169675090253,
+            "p95_delay_minutes": 1149.0,
+            "total_delay_minutes": 285818.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 554,
+            "total_delay_minutes": 285818.0,
+            "runtime_s": 0.013231099990662187
+          },
+          "direct_assignments": 288,
+          "connecting_assignments": 266,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 554,
+            "unassigned": 446,
+            "recovery_percent": 55.4,
+            "mean_delay_minutes": 515.9169675090253,
+            "p95_delay_minutes": 1149.0,
+            "total_delay_minutes": 285818.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 554.0,
+                "best_bound": 708.0
+              }
+            ],
+            "recovery_upper_bound": 708,
+            "delay_lower_bound_minutes": null,
+            "recovered": 554,
+            "total_delay_minutes": 285818.0,
+            "runtime_s": 3.028281499995501
+          },
+          "direct_assignments": 288,
+          "connecting_assignments": 266,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-1000-500-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 1000,
+      "flights": 500,
+      "airports": 8,
+      "canceled_flights": 75,
+      "original_connecting_bookings": 343,
+      "recovery_seats": 1295,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 21246,
+        "mean": 21.246,
+        "max": 25,
+        "zero": 31,
+        "at_limit": 780
+      },
+      "route_generation_s": 0.014092800003709272,
+      "end_to_end_s": 3.0562006999971345,
+      "peak_process_bytes": 169619456,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 554,
+            "unassigned": 446,
+            "recovery_percent": 55.4,
+            "mean_delay_minutes": 515.9169675090253,
+            "p95_delay_minutes": 1149.0,
+            "total_delay_minutes": 285818.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 554,
+            "total_delay_minutes": 285818.0,
+            "runtime_s": 0.012473199996748008
+          },
+          "direct_assignments": 288,
+          "connecting_assignments": 266,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 1000,
+            "recovered": 554,
+            "unassigned": 446,
+            "recovery_percent": 55.4,
+            "mean_delay_minutes": 515.9169675090253,
+            "p95_delay_minutes": 1149.0,
+            "total_delay_minutes": 285818.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 554.0,
+                "best_bound": 708.0
+              }
+            ],
+            "recovery_upper_bound": 708,
+            "delay_lower_bound_minutes": null,
+            "recovered": 554,
+            "total_delay_minutes": 285818.0,
+            "runtime_s": 3.0270585999969626
+          },
+          "direct_assignments": 288,
+          "connecting_assignments": 266,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-5000-1000-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 5000,
+      "flights": 1000,
+      "airports": 8,
+      "canceled_flights": 150,
+      "original_connecting_bookings": 1431,
+      "recovery_seats": 6530,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 113646,
+        "mean": 22.7292,
+        "max": 25,
+        "zero": 92,
+        "at_limit": 4462
+      },
+      "route_generation_s": 0.03822740000032354,
+      "end_to_end_s": 3.149588700005552,
+      "peak_process_bytes": 341708800,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2918,
+            "unassigned": 2082,
+            "recovery_percent": 58.36,
+            "mean_delay_minutes": 566.9612748457848,
+            "p95_delay_minutes": 1171.0,
+            "total_delay_minutes": 1654393.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2918,
+            "total_delay_minutes": 1654393.0,
+            "runtime_s": 0.08616489999985788
+          },
+          "direct_assignments": 1442,
+          "connecting_assignments": 1476,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2918,
+            "unassigned": 2082,
+            "recovery_percent": 58.36,
+            "mean_delay_minutes": 566.9612748457848,
+            "p95_delay_minutes": 1171.0,
+            "total_delay_minutes": 1654393.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 4908,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2918,
+            "total_delay_minutes": 1654393.0,
+            "runtime_s": 3.0104912999959197
+          },
+          "direct_assignments": 1442,
+          "connecting_assignments": 1476,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-5000-1000-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 5000,
+      "flights": 1000,
+      "airports": 8,
+      "canceled_flights": 150,
+      "original_connecting_bookings": 1431,
+      "recovery_seats": 6530,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 113646,
+        "mean": 22.7292,
+        "max": 25,
+        "zero": 92,
+        "at_limit": 4462
+      },
+      "route_generation_s": 0.03822289999516215,
+      "end_to_end_s": 4.752986099992995,
+      "peak_process_bytes": 192749568,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2918,
+            "unassigned": 2082,
+            "recovery_percent": 58.36,
+            "mean_delay_minutes": 566.9612748457848,
+            "p95_delay_minutes": 1171.0,
+            "total_delay_minutes": 1654393.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2918,
+            "total_delay_minutes": 1654393.0,
+            "runtime_s": 0.08302800000819843
+          },
+          "direct_assignments": 1442,
+          "connecting_assignments": 1476,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2918,
+            "unassigned": 2082,
+            "recovery_percent": 58.36,
+            "mean_delay_minutes": 566.9612748457848,
+            "p95_delay_minutes": 1171.0,
+            "total_delay_minutes": 1654393.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 4908,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2918,
+            "total_delay_minutes": 1654393.0,
+            "runtime_s": 4.616640799999004
+          },
+          "direct_assignments": 1442,
+          "connecting_assignments": 1476,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-5000-1000-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 5000,
+      "flights": 1000,
+      "airports": 8,
+      "canceled_flights": 150,
+      "original_connecting_bookings": 1531,
+      "recovery_seats": 6400,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 116588,
+        "mean": 23.3176,
+        "max": 25,
+        "zero": 131,
+        "at_limit": 4562
+      },
+      "route_generation_s": 0.03668889999971725,
+      "end_to_end_s": 3.1605869000050006,
+      "peak_process_bytes": 333684736,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2864,
+            "unassigned": 2136,
+            "recovery_percent": 57.28,
+            "mean_delay_minutes": 542.5614525139665,
+            "p95_delay_minutes": 1156.0,
+            "total_delay_minutes": 1553896.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2864,
+            "total_delay_minutes": 1553896.0,
+            "runtime_s": 0.08681439999782015
+          },
+          "direct_assignments": 1392,
+          "connecting_assignments": 1472,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2864,
+            "unassigned": 2136,
+            "recovery_percent": 57.28,
+            "mean_delay_minutes": 542.5614525139665,
+            "p95_delay_minutes": 1156.0,
+            "total_delay_minutes": 1553896.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 4869,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2864,
+            "total_delay_minutes": 1553896.0,
+            "runtime_s": 3.0218460999894887
+          },
+          "direct_assignments": 1392,
+          "connecting_assignments": 1472,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-5000-1000-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 5000,
+      "flights": 1000,
+      "airports": 8,
+      "canceled_flights": 150,
+      "original_connecting_bookings": 1531,
+      "recovery_seats": 6400,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 116588,
+        "mean": 23.3176,
+        "max": 25,
+        "zero": 131,
+        "at_limit": 4562
+      },
+      "route_generation_s": 0.03689410000515636,
+      "end_to_end_s": 3.1423104999994393,
+      "peak_process_bytes": 333377536,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2864,
+            "unassigned": 2136,
+            "recovery_percent": 57.28,
+            "mean_delay_minutes": 542.5614525139665,
+            "p95_delay_minutes": 1156.0,
+            "total_delay_minutes": 1553896.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2864,
+            "total_delay_minutes": 1553896.0,
+            "runtime_s": 0.08671260000846814
+          },
+          "direct_assignments": 1392,
+          "connecting_assignments": 1472,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2864,
+            "unassigned": 2136,
+            "recovery_percent": 57.28,
+            "mean_delay_minutes": 542.5614525139665,
+            "p95_delay_minutes": 1156.0,
+            "total_delay_minutes": 1553896.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 4869,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2864,
+            "total_delay_minutes": 1553896.0,
+            "runtime_s": 3.004185400001006
+          },
+          "direct_assignments": 1392,
+          "connecting_assignments": 1472,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-5000-1000-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 5000,
+      "flights": 1000,
+      "airports": 8,
+      "canceled_flights": 150,
+      "original_connecting_bookings": 1620,
+      "recovery_seats": 6510,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 117799,
+        "mean": 23.5598,
+        "max": 25,
+        "zero": 104,
+        "at_limit": 4638
+      },
+      "route_generation_s": 0.03768579999450594,
+      "end_to_end_s": 3.168154400002095,
+      "peak_process_bytes": 335728640,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2876,
+            "unassigned": 2124,
+            "recovery_percent": 57.52,
+            "mean_delay_minutes": 530.6888038942976,
+            "p95_delay_minutes": 1147.0,
+            "total_delay_minutes": 1526261.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2876,
+            "total_delay_minutes": 1526261.0,
+            "runtime_s": 0.0872739000042202
+          },
+          "direct_assignments": 1477,
+          "connecting_assignments": 1399,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2876,
+            "unassigned": 2124,
+            "recovery_percent": 57.52,
+            "mean_delay_minutes": 530.6888038942976,
+            "p95_delay_minutes": 1147.0,
+            "total_delay_minutes": 1526261.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 4896,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2876,
+            "total_delay_minutes": 1526261.0,
+            "runtime_s": 3.0283488999994006
+          },
+          "direct_assignments": 1477,
+          "connecting_assignments": 1399,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-5000-1000-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 5000,
+      "flights": 1000,
+      "airports": 8,
+      "canceled_flights": 150,
+      "original_connecting_bookings": 1620,
+      "recovery_seats": 6510,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 117799,
+        "mean": 23.5598,
+        "max": 25,
+        "zero": 104,
+        "at_limit": 4638
+      },
+      "route_generation_s": 0.03770839999197051,
+      "end_to_end_s": 3.167910000003758,
+      "peak_process_bytes": 335659008,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2876,
+            "unassigned": 2124,
+            "recovery_percent": 57.52,
+            "mean_delay_minutes": 530.6888038942976,
+            "p95_delay_minutes": 1147.0,
+            "total_delay_minutes": 1526261.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2876,
+            "total_delay_minutes": 1526261.0,
+            "runtime_s": 0.08833929999673273
+          },
+          "direct_assignments": 1477,
+          "connecting_assignments": 1399,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 5000,
+            "recovered": 2876,
+            "unassigned": 2124,
+            "recovery_percent": 57.52,
+            "mean_delay_minutes": 530.6888038942976,
+            "p95_delay_minutes": 1147.0,
+            "total_delay_minutes": 1526261.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 4896,
+            "delay_lower_bound_minutes": null,
+            "recovered": 2876,
+            "total_delay_minutes": 1526261.0,
+            "runtime_s": 3.027198399999179
+          },
+          "direct_assignments": 1477,
+          "connecting_assignments": 1399,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-17-tight",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "tight",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 304,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.003484999993816018,
+      "end_to_end_s": 3.0184864000038942,
+      "peak_process_bytes": 124891136,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 125,
+            "unassigned": 375,
+            "recovery_percent": 25.0,
+            "mean_delay_minutes": 558.816,
+            "p95_delay_minutes": 1263.0,
+            "total_delay_minutes": 69852.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 125,
+            "total_delay_minutes": 69852.0,
+            "runtime_s": 0.005710199999157339
+          },
+          "direct_assignments": 71,
+          "connecting_assignments": 54,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 146,
+            "unassigned": 354,
+            "recovery_percent": 29.2,
+            "mean_delay_minutes": 622.513698630137,
+            "p95_delay_minutes": 1263.0,
+            "total_delay_minutes": 90887.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 146.0,
+                "best_bound": 146.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 146,
+            "delay_lower_bound_minutes": null,
+            "recovered": 146,
+            "total_delay_minutes": 90887.0,
+            "runtime_s": 3.008419900012086
+          },
+          "direct_assignments": 94,
+          "connecting_assignments": 52,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 21,
+        "percentage_points": 4.2,
+        "relative_percent": 16.8
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-17-tight",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "tight",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 304,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0035765000066021457,
+      "end_to_end_s": 3.0182982999976957,
+      "peak_process_bytes": 124813312,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 125,
+            "unassigned": 375,
+            "recovery_percent": 25.0,
+            "mean_delay_minutes": 558.816,
+            "p95_delay_minutes": 1263.0,
+            "total_delay_minutes": 69852.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 125,
+            "total_delay_minutes": 69852.0,
+            "runtime_s": 0.0055309000017587095
+          },
+          "direct_assignments": 71,
+          "connecting_assignments": 54,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 146,
+            "unassigned": 354,
+            "recovery_percent": 29.2,
+            "mean_delay_minutes": 622.513698630137,
+            "p95_delay_minutes": 1263.0,
+            "total_delay_minutes": 90887.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 146.0,
+                "best_bound": 146.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 146,
+            "delay_lower_bound_minutes": null,
+            "recovered": 146,
+            "total_delay_minutes": 90887.0,
+            "runtime_s": 3.008142200007569
+          },
+          "direct_assignments": 94,
+          "connecting_assignments": 52,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 21,
+        "percentage_points": 4.2,
+        "relative_percent": 16.8
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-43-tight",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "tight",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 294,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004241200003889389,
+      "end_to_end_s": 3.057770699990215,
+      "peak_process_bytes": 126984192,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 107,
+            "unassigned": 393,
+            "recovery_percent": 21.4,
+            "mean_delay_minutes": 516.411214953271,
+            "p95_delay_minutes": 1131.0,
+            "total_delay_minutes": 55256.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 107,
+            "total_delay_minutes": 55256.0,
+            "runtime_s": 0.006038899999111891
+          },
+          "direct_assignments": 48,
+          "connecting_assignments": 59,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 136,
+            "unassigned": 364,
+            "recovery_percent": 27.2,
+            "mean_delay_minutes": 571.1838235294117,
+            "p95_delay_minutes": 1131.0,
+            "total_delay_minutes": 77681.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 136.0,
+                "best_bound": 136.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 136,
+            "delay_lower_bound_minutes": null,
+            "recovered": 136,
+            "total_delay_minutes": 77681.0,
+            "runtime_s": 3.046583900009864
+          },
+          "direct_assignments": 78,
+          "connecting_assignments": 58,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 29,
+        "percentage_points": 5.8,
+        "relative_percent": 27.102803738317757
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-43-tight",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "tight",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 294,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004161699995165691,
+      "end_to_end_s": 3.0195945000014035,
+      "peak_process_bytes": 126386176,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 107,
+            "unassigned": 393,
+            "recovery_percent": 21.4,
+            "mean_delay_minutes": 516.411214953271,
+            "p95_delay_minutes": 1131.0,
+            "total_delay_minutes": 55256.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 107,
+            "total_delay_minutes": 55256.0,
+            "runtime_s": 0.005738299994845875
+          },
+          "direct_assignments": 48,
+          "connecting_assignments": 59,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 136,
+            "unassigned": 364,
+            "recovery_percent": 27.2,
+            "mean_delay_minutes": 571.1838235294117,
+            "p95_delay_minutes": 1131.0,
+            "total_delay_minutes": 77681.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 136.0,
+                "best_bound": 136.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "UNKNOWN",
+                "value": null,
+                "best_bound": null
+              }
+            ],
+            "recovery_upper_bound": 136,
+            "delay_lower_bound_minutes": null,
+            "recovered": 136,
+            "total_delay_minutes": 77681.0,
+            "runtime_s": 3.0087716999987606
+          },
+          "direct_assignments": 78,
+          "connecting_assignments": 58,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 29,
+        "percentage_points": 5.8,
+        "relative_percent": 27.102803738317757
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-101-tight",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "tight",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 308,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.003724599999259226,
+      "end_to_end_s": 2.3185824000102,
+      "peak_process_bytes": 118059008,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 116,
+            "unassigned": 384,
+            "recovery_percent": 23.2,
+            "mean_delay_minutes": 426.5,
+            "p95_delay_minutes": 1108.0,
+            "total_delay_minutes": 49474.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 116,
+            "total_delay_minutes": 49474.0,
+            "runtime_s": 0.0036225000076228753
+          },
+          "direct_assignments": 63,
+          "connecting_assignments": 53,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 136,
+            "unassigned": 364,
+            "recovery_percent": 27.2,
+            "mean_delay_minutes": 391.1102941176471,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 53191.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 136.0,
+                "best_bound": 136.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 53191.0,
+                "best_bound": 53191.0
+              }
+            ],
+            "recovery_upper_bound": 136,
+            "delay_lower_bound_minutes": 53191.0,
+            "recovered": 136,
+            "total_delay_minutes": 53191.0,
+            "runtime_s": 2.310443499998655
+          },
+          "direct_assignments": 87,
+          "connecting_assignments": 49,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 20,
+        "percentage_points": 4.0,
+        "relative_percent": 17.24137931034483
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-101-tight",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "tight",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 308,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.0037733999924967065,
+      "end_to_end_s": 2.3034502000082284,
+      "peak_process_bytes": 117923840,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 116,
+            "unassigned": 384,
+            "recovery_percent": 23.2,
+            "mean_delay_minutes": 426.5,
+            "p95_delay_minutes": 1108.0,
+            "total_delay_minutes": 49474.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 116,
+            "total_delay_minutes": 49474.0,
+            "runtime_s": 0.003589500003727153
+          },
+          "direct_assignments": 63,
+          "connecting_assignments": 53,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 136,
+            "unassigned": 364,
+            "recovery_percent": 27.2,
+            "mean_delay_minutes": 391.1102941176471,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 53191.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "OPTIMAL",
+            "assignment_source": "cp_sat",
+            "optimal": true,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "OPTIMAL",
+                "value": 136.0,
+                "best_bound": 136.0
+              },
+              {
+                "objective": "minimize_delay",
+                "status": "OPTIMAL",
+                "value": 53191.0,
+                "best_bound": 53191.0
+              }
+            ],
+            "recovery_upper_bound": 136,
+            "delay_lower_bound_minutes": 53191.0,
+            "recovered": 136,
+            "total_delay_minutes": 53191.0,
+            "runtime_s": 2.295224000001326
+          },
+          "direct_assignments": 87,
+          "connecting_assignments": 49,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 20,
+        "percentage_points": 4.0,
+        "relative_percent": 17.24137931034483
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-17-loose",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "loose",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 1492,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0034270000032847747,
+      "end_to_end_s": 3.022302999990643,
+      "peak_process_bytes": 127160320,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 395,
+            "unassigned": 105,
+            "recovery_percent": 79.0,
+            "mean_delay_minutes": 433.44303797468353,
+            "p95_delay_minutes": 1023.0,
+            "total_delay_minutes": 171210.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 395,
+            "total_delay_minutes": 171210.0,
+            "runtime_s": 0.004146599996602163
+          },
+          "direct_assignments": 215,
+          "connecting_assignments": 180,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 406,
+            "unassigned": 94,
+            "recovery_percent": 81.2,
+            "mean_delay_minutes": 729.2339901477833,
+            "p95_delay_minutes": 1298.0,
+            "total_delay_minutes": 296069.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 406.0,
+                "best_bound": 409.0
+              }
+            ],
+            "recovery_upper_bound": 409,
+            "delay_lower_bound_minutes": null,
+            "recovered": 406,
+            "total_delay_minutes": 296069.0,
+            "runtime_s": 3.0130458000057843
+          },
+          "direct_assignments": 170,
+          "connecting_assignments": 236,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 11,
+        "percentage_points": 2.2,
+        "relative_percent": 2.7848101265822787
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-17-loose",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "loose",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 1492,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0034684999991441146,
+      "end_to_end_s": 3.021232900005998,
+      "peak_process_bytes": 127012864,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 395,
+            "unassigned": 105,
+            "recovery_percent": 79.0,
+            "mean_delay_minutes": 433.44303797468353,
+            "p95_delay_minutes": 1023.0,
+            "total_delay_minutes": 171210.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 395,
+            "total_delay_minutes": 171210.0,
+            "runtime_s": 0.004042100001242943
+          },
+          "direct_assignments": 215,
+          "connecting_assignments": 180,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 406,
+            "unassigned": 94,
+            "recovery_percent": 81.2,
+            "mean_delay_minutes": 729.2339901477833,
+            "p95_delay_minutes": 1298.0,
+            "total_delay_minutes": 296069.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 406.0,
+                "best_bound": 409.0
+              }
+            ],
+            "recovery_upper_bound": 409,
+            "delay_lower_bound_minutes": null,
+            "recovered": 406,
+            "total_delay_minutes": 296069.0,
+            "runtime_s": 3.012270199993509
+          },
+          "direct_assignments": 170,
+          "connecting_assignments": 236,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 11,
+        "percentage_points": 2.2,
+        "relative_percent": 2.7848101265822787
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-43-loose",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "loose",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 1478,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004214399988995865,
+      "end_to_end_s": 3.023267399999895,
+      "peak_process_bytes": 129413120,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 377,
+            "unassigned": 123,
+            "recovery_percent": 75.4,
+            "mean_delay_minutes": 479.2572944297082,
+            "p95_delay_minutes": 983.0,
+            "total_delay_minutes": 180680.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 377,
+            "total_delay_minutes": 180680.0,
+            "runtime_s": 0.0046685000124853104
+          },
+          "direct_assignments": 144,
+          "connecting_assignments": 233,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 408,
+            "unassigned": 92,
+            "recovery_percent": 81.6,
+            "mean_delay_minutes": 693.1495098039215,
+            "p95_delay_minutes": 1179.0,
+            "total_delay_minutes": 282805.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 408.0,
+                "best_bound": 419.0
+              }
+            ],
+            "recovery_upper_bound": 419,
+            "delay_lower_bound_minutes": null,
+            "recovered": 408,
+            "total_delay_minutes": 282805.0,
+            "runtime_s": 3.01288989999739
+          },
+          "direct_assignments": 135,
+          "connecting_assignments": 273,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 31,
+        "percentage_points": 6.2,
+        "relative_percent": 8.222811671087532
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-43-loose",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "loose",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 1478,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004284599999664351,
+      "end_to_end_s": 3.0234321000025375,
+      "peak_process_bytes": 130093056,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 377,
+            "unassigned": 123,
+            "recovery_percent": 75.4,
+            "mean_delay_minutes": 479.2572944297082,
+            "p95_delay_minutes": 983.0,
+            "total_delay_minutes": 180680.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 377,
+            "total_delay_minutes": 180680.0,
+            "runtime_s": 0.004572100006043911
+          },
+          "direct_assignments": 144,
+          "connecting_assignments": 233,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 408,
+            "unassigned": 92,
+            "recovery_percent": 81.6,
+            "mean_delay_minutes": 693.1495098039215,
+            "p95_delay_minutes": 1179.0,
+            "total_delay_minutes": 282805.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 408.0,
+                "best_bound": 419.0
+              }
+            ],
+            "recovery_upper_bound": 419,
+            "delay_lower_bound_minutes": null,
+            "recovered": 408,
+            "total_delay_minutes": 282805.0,
+            "runtime_s": 3.0130923999968218
+          },
+          "direct_assignments": 135,
+          "connecting_assignments": 273,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 31,
+        "percentage_points": 6.2,
+        "relative_percent": 8.222811671087532
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-101-loose",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "loose",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 1500,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.003653499996289611,
+      "end_to_end_s": 3.0148778000002494,
+      "peak_process_bytes": 115093504,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 317,
+            "unassigned": 183,
+            "recovery_percent": 63.4,
+            "mean_delay_minutes": 319.93375394321765,
+            "p95_delay_minutes": 652.0,
+            "total_delay_minutes": 101419.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 317,
+            "total_delay_minutes": 101419.0,
+            "runtime_s": 0.002615599994896911
+          },
+          "direct_assignments": 138,
+          "connecting_assignments": 179,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 320,
+            "unassigned": 180,
+            "recovery_percent": 64.0,
+            "mean_delay_minutes": 548.44375,
+            "p95_delay_minutes": 1119.0,
+            "total_delay_minutes": 175502.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 320.0,
+                "best_bound": 324.0
+              }
+            ],
+            "recovery_upper_bound": 324,
+            "delay_lower_bound_minutes": null,
+            "recovered": 320,
+            "total_delay_minutes": 175502.0,
+            "runtime_s": 3.007160900000599
+          },
+          "direct_assignments": 112,
+          "connecting_assignments": 208,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 3,
+        "percentage_points": 0.6,
+        "relative_percent": 0.9463722397476341
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-101-loose",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "loose",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 1500,
+      "candidate_limit": 25,
+      "time_limit_s": 3.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.0038134000060381368,
+      "end_to_end_s": 3.015100499993423,
+      "peak_process_bytes": 115322880,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 317,
+            "unassigned": 183,
+            "recovery_percent": 63.4,
+            "mean_delay_minutes": 319.93375394321765,
+            "p95_delay_minutes": 652.0,
+            "total_delay_minutes": 101419.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 317,
+            "total_delay_minutes": 101419.0,
+            "runtime_s": 0.0026826999965123832
+          },
+          "direct_assignments": 138,
+          "connecting_assignments": 179,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 320,
+            "unassigned": 180,
+            "recovery_percent": 64.0,
+            "mean_delay_minutes": 548.44375,
+            "p95_delay_minutes": 1119.0,
+            "total_delay_minutes": 175502.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "FEASIBLE",
+            "assignment_source": "cp_sat",
+            "optimal": false,
+            "phases": [
+              {
+                "objective": "recover_passengers",
+                "status": "FEASIBLE",
+                "value": 320.0,
+                "best_bound": 324.0
+              }
+            ],
+            "recovery_upper_bound": 324,
+            "delay_lower_bound_minutes": null,
+            "recovered": 320,
+            "total_delay_minutes": 175502.0,
+            "runtime_s": 3.007332699999097
+          },
+          "direct_assignments": 112,
+          "connecting_assignments": 208,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 3,
+        "percentage_points": 0.6,
+        "relative_percent": 0.9463722397476341
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 647,
+      "candidate_limit": 25,
+      "time_limit_s": 0.05,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0035063999966951087,
+      "end_to_end_s": 0.14878230000613257,
+      "peak_process_bytes": 96632832,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.004932199997710995
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 430,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.13922219999949448
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 647,
+      "candidate_limit": 25,
+      "time_limit_s": 0.05,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.003436999992118217,
+      "end_to_end_s": 0.14945579999766778,
+      "peak_process_bytes": 96780288,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.004951199996867217
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 430,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.1399597999989055
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 642,
+      "candidate_limit": 25,
+      "time_limit_s": 0.05,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.00418550000176765,
+      "end_to_end_s": 0.15699180000228807,
+      "peak_process_bytes": 97607680,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.005309800006216392
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 450,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.14629779999086168
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 642,
+      "candidate_limit": 25,
+      "time_limit_s": 0.05,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.00440780000644736,
+      "end_to_end_s": 0.1557158000068739,
+      "peak_process_bytes": 97042432,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.00532039999961853
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 450,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.14475550000497606
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 651,
+      "candidate_limit": 25,
+      "time_limit_s": 0.05,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.0036438999959500507,
+      "end_to_end_s": 0.09613679999893066,
+      "peak_process_bytes": 94167040,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0030172999977367
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 373,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.08851220000360627
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 651,
+      "candidate_limit": 25,
+      "time_limit_s": 0.05,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.0038867999974172562,
+      "end_to_end_s": 0.09877979999873787,
+      "peak_process_bytes": 94388224,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0031955999875208363
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 373,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.09065910000936128
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 647,
+      "candidate_limit": 25,
+      "time_limit_s": 0.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0035454999888315797,
+      "end_to_end_s": 0.014962200002628379,
+      "peak_process_bytes": 91021312,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.00547309999819845
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 430,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.004794899999978952
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-17-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 17,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 135,
+      "recovery_seats": 647,
+      "candidate_limit": 25,
+      "time_limit_s": 0.0,
+      "candidates": {
+        "total": 8050,
+        "mean": 16.1,
+        "max": 25,
+        "zero": 70,
+        "at_limit": 235
+      },
+      "route_generation_s": 0.0034713000059127808,
+      "end_to_end_s": 0.014075700004468672,
+      "peak_process_bytes": 91328512,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.005053600005339831
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 254,
+            "unassigned": 246,
+            "recovery_percent": 50.8,
+            "mean_delay_minutes": 545.7834645669292,
+            "p95_delay_minutes": 1177.0,
+            "total_delay_minutes": 138629.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 430,
+            "delay_lower_bound_minutes": null,
+            "recovered": 254,
+            "total_delay_minutes": 138629.0,
+            "runtime_s": 0.004455499991308898
+          },
+          "direct_assignments": 148,
+          "connecting_assignments": 106,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 642,
+      "candidate_limit": 25,
+      "time_limit_s": 0.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004242599999997765,
+      "end_to_end_s": 0.015527399998973124,
+      "peak_process_bytes": 91000832,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.0054216999997152016
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 450,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.004894300000160001
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-43-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 43,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 125,
+      "recovery_seats": 642,
+      "candidate_limit": 25,
+      "time_limit_s": 0.0,
+      "candidates": {
+        "total": 8225,
+        "mean": 16.45,
+        "max": 25,
+        "zero": 50,
+        "at_limit": 226
+      },
+      "route_generation_s": 0.004148299994994886,
+      "end_to_end_s": 0.015443299998878501,
+      "peak_process_bytes": 91095040,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.005492700001923367
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 205,
+            "unassigned": 295,
+            "recovery_percent": 41.0,
+            "mean_delay_minutes": 524.9609756097561,
+            "p95_delay_minutes": 1112.0,
+            "total_delay_minutes": 107617.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 450,
+            "delay_lower_bound_minutes": null,
+            "recovered": 205,
+            "total_delay_minutes": 107617.0,
+            "runtime_s": 0.0048123000015039
+          },
+          "direct_assignments": 88,
+          "connecting_assignments": 117,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 1,
+      "scenario_id": "synthetic-500-200-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 651,
+      "candidate_limit": 25,
+      "time_limit_s": 0.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.003689599994686432,
+      "end_to_end_s": 0.010353699995903298,
+      "peak_process_bytes": 90316800,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0030926000035833567
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 373,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0026541999977780506
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    },
+    {
+      "repetition": 2,
+      "scenario_id": "synthetic-500-200-101-moderate",
+      "provenance": "All schedules, passenger bookings and recovery seats are synthetic.",
+      "seed": 101,
+      "scarcity": "moderate",
+      "passengers": 500,
+      "flights": 200,
+      "airports": 8,
+      "canceled_flights": 30,
+      "original_connecting_bookings": 127,
+      "recovery_seats": 651,
+      "candidate_limit": 25,
+      "time_limit_s": 0.0,
+      "candidates": {
+        "total": 5124,
+        "mean": 10.248,
+        "max": 25,
+        "zero": 127,
+        "at_limit": 168
+      },
+      "route_generation_s": 0.004390500005683862,
+      "end_to_end_s": 0.011067699990235269,
+      "peak_process_bytes": 90222592,
+      "results": {
+        "greedy": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "GREEDY",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": null,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.003162599998177029
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        },
+        "optimized": {
+          "metrics": {
+            "affected": 500,
+            "recovered": 211,
+            "unassigned": 289,
+            "recovery_percent": 42.2,
+            "mean_delay_minutes": 388.1469194312796,
+            "p95_delay_minutes": 920.0,
+            "total_delay_minutes": 81899.0,
+            "capacity_violations": 0
+          },
+          "solver": {
+            "status": "UNKNOWN",
+            "assignment_source": "greedy",
+            "optimal": false,
+            "phases": [],
+            "recovery_upper_bound": 373,
+            "delay_lower_bound_minutes": null,
+            "recovered": 211,
+            "total_delay_minutes": 81899.0,
+            "runtime_s": 0.0026450000004842877
+          },
+          "direct_assignments": 96,
+          "connecting_assignments": 115,
+          "validated": true
+        }
+      },
+      "improvement": {
+        "passengers": 0,
+        "percentage_points": 0.0,
+        "relative_percent": 0.0
+      }
+    }
+  ]
+}
