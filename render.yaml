@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: reroute
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: REROUTE_PUBLIC_DEMO
+        value: "1"

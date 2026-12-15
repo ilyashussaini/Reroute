@@ -88,6 +88,16 @@ test('validates controls and reports backend errors without keeping old results'
   await compare(page).click();
   await expect(page.getByRole('alert')).toContainText('candidate limit');
   await page.unroute('**/scenarios/hub/recover');
+  for (const [status, detail] of [
+    [422, 'Public demo limits are 25 candidates and 5 solver seconds.'],
+    [503, 'The demo is running another recovery. Try again shortly.'],
+    [429, 'Demo recovery limit reached. Try again in a minute.'],
+  ] as const) {
+    await page.route('**/scenarios/hub/recover', (route) => route.fulfill({ status, json: { detail } }));
+    await compare(page).click();
+    await expect(page.getByRole('alert')).toHaveText(detail);
+    await page.unroute('**/scenarios/hub/recover');
+  }
   await page.route('**/scenarios/hub/recover', (route) => route.abort());
   await compare(page).click();
   await expect(page.getByRole('alert')).toContainText('Backend unavailable');
