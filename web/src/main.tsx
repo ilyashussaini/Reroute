@@ -25,6 +25,7 @@ function Dashboard() {
   const [error, setError] = useState('');
   const [flightId, setFlightId] = useState('');
   const [airport, setAirport] = useState('');
+  const [routeSelected, setRouteSelected] = useState(false);
   const [passengerId, setPassengerId] = useState('');
   const activeRun = useRef<AbortController | null>(null);
 
@@ -62,6 +63,7 @@ function Dashboard() {
     reset();
     setScenario(null);
     setAirport('');
+    setRouteSelected(false);
     setLoadError('');
     setScenarioId(id);
   }
@@ -106,14 +108,19 @@ function Dashboard() {
   const affected = scenario?.passengers.length ?? 0;
   const disrupted = scenario?.flights.filter((f) => f.canceled || f.diverted).length ?? 0;
   const alternatives = scenario?.flights.filter(available).length ?? 0;
-  const flightOptions = scenario?.flights.filter((f) => !airport || f.origin === airport || f.destination === airport) ?? [];
+  const flightOptions = scenario?.flights.filter((f) => {
+    if (routeSelected && flight) return f.origin === flight.origin && f.destination === flight.destination;
+    return !airport || f.origin === airport || f.destination === airport;
+  }) ?? [];
 
-  function selectFlight(id: string) {
+  function selectFlight(id: string, fromMap = false) {
     setAirport('');
+    setRouteSelected(fromMap);
     setFlightId(id);
   }
   function selectAirport(code: string) {
     const next = code === airport ? '' : code;
+    setRouteSelected(false);
     setAirport(next);
     if (next && flight?.origin !== next && flight?.destination !== next) {
       setFlightId(scenario?.flights.find((f) => f.origin === next || f.destination === next)?.id ?? '');
@@ -157,8 +164,11 @@ function Dashboard() {
             aria-label="Reset results" title="Reset results" onClick={reset}><RotateCcw size={17} /></button>
         </div>
       </form>
-      <div className="feedback" role="status">{pending ? 'Running recovery…' : report
-        ? `Recovery complete · showing ${strategies[strategy]} in the network and passenger workspace.` : ''}</div>
+      <div className="feedback">
+        <span role="status">{pending ? 'Running recovery…' : report
+          ? `Recovery complete · showing ${strategies[strategy]}` : ''}</span>
+        {report && <a href="#comparison-title">View recovery results <ArrowRight size={13} aria-hidden /></a>}
+      </div>
       {error && <p className="alert" role="alert">{error}</p>}
       {loadError && <div className="alert" role="alert">{loadError} <button className="button secondary"
         onClick={() => { setLoadError(''); setRefresh(refresh + 1); }}>Retry</button></div>}
@@ -170,7 +180,7 @@ function Dashboard() {
               <span className="map-region"><MapPin size={14} /> Contiguous U.S.</span></div>
             <div className="chart-body">
               <Network flights={scenario.flights} allocation={allocation} itinerary={chosenPath}
-                flightId={flightId} airport={airport} onFlight={selectFlight} onAirport={selectAirport} />
+                flightId={flightId} airport={airport} onFlight={(id) => selectFlight(id, true)} onAirport={selectAirport} />
             </div>
             <div className="legend">
               <span><i className="swatch available" />Available</span>
@@ -183,13 +193,17 @@ function Dashboard() {
             <div className="panel-title"><h2 id="flight-title">Flight inspector</h2>
               {allocation && <span className="caption">{strategies[strategy]}</span>}</div>
             <div className="inspector-body">
-              <label className="field">{airport ? `Flights at ${airport} · ${city(airport)}` : 'Flight leg'}
+              <label className="field">{airport ? `Flights at ${airport} · ${city(airport)}`
+                : routeSelected && flight ? `Flights from ${flight.origin} to ${flight.destination}` : 'Flight leg'}
                 <select value={flightId} onChange={(e) => setFlightId(e.target.value)} disabled={!flightOptions.length}>
                   {!flightOptions.length && <option value="">No flights</option>}
                   {flightOptions.map((f) => <option key={f.id} value={f.id}>{f.id} · {f.origin} → {f.destination}</option>)}
                 </select>
               </label>
-              {airport && <button className="link-button" onClick={() => setAirport('')}>Show all flights</button>}
+              {(airport || routeSelected) && <button className="link-button" onClick={() => {
+                setAirport('');
+                setRouteSelected(false);
+              }}>Show all flights</button>}
               {flight && <>
                 <div className="flight-heading"><div className="flight-id mono" title={flight.id}>{flight.id}</div>
                   <span className={`flight-status ${available(flight) ? 'success' : 'amber'}`}>{flightStatus(flight)}</span></div>

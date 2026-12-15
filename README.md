@@ -8,7 +8,7 @@ docker build -t reroute .
 docker run --rm -p 127.0.0.1:8000:8000 reroute
 ```
 
-Open [Reroute on localhost](http://127.0.0.1:8000/). Choose a scenario and run **Compare both**. Select a strategy in the comparison table to switch the displayed allocation. Select a passenger to highlight all legs in their recovery itinerary. Select a route or use the flight-leg menu to inspect individual flights, remaining synthetic seats and the passengers sharing each leg. Selecting an airport filters that menu.
+Open [Reroute on localhost](http://127.0.0.1:8000/). Choose a scenario and run **Compare both**, then use **View recovery results** to jump to the comparison. Select a strategy in the table to switch the displayed allocation. Select a passenger to highlight all legs in their recovery itinerary. The flight inspector shows individual flights, remaining synthetic seats and the passengers sharing each leg. Selecting an airport or route filters its flight menu.
 
 [Desktop comparison](docs/dashboard-desktop.png) · [Mobile workspace](docs/dashboard-mobile.png)
 

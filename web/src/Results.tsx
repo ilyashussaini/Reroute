@@ -35,7 +35,7 @@ export function Comparison({ report, strategy, onStrategy }: {
   const optimized = report?.results.optimized?.metrics;
   const gain = greedy && optimized ? optimized.recovered - greedy.recovered : 0;
   return <section className="panel results-panel" aria-labelledby="comparison-title">
-    <div className="panel-title"><h2 id="comparison-title">Recovery comparison</h2></div>
+    <div className="panel-title"><h2 id="comparison-title" tabIndex={-1}>Recovery comparison</h2></div>
     <div className="results-body">
       {report ? <>
         <div className="comparison-note">

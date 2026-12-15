@@ -19,6 +19,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('real comparison, keyboard map selection, timeline and shared seat capacity', async ({ page }) => {
+  await page.getByRole('button', { name: 'DEN to ORD, 2 available legs' }).press('Enter');
+  const routeFlights = page.getByRole('combobox', { name: 'Flights from DEN to ORD' });
+  await expect(routeFlights.locator('option')).toHaveText([
+    'C1 · DEN → ORD', 'F1 · DEN → ORD', 'F2 · DEN → ORD',
+  ]);
+  await expect(routeFlights).toHaveValue('F1');
+
   const result = await run(page);
   await expect(metric(page, 'Rebooked')).toHaveText(['3', '4']);
   await expect(page.getByText(/Mean delay rose/)).toBeVisible();
@@ -45,6 +52,7 @@ test('real comparison, keyboard map selection, timeline and shared seat capacity
   await expect(page.getByRole('status')).toContainText('showing Greedy');
   await page.getByRole('button', { name: 'Reset results' }).click();
   await expect(page.locator('[data-highlighted="true"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'View recovery results' })).toHaveCount(0);
 });
 
 test('every scenario runs, including the historical replay and unreachable flights', async ({ page }) => {
@@ -169,5 +177,8 @@ for (const width of [1440, 390]) {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: `../docs/dashboard-${width === 390 ? 'mobile' : 'desktop'}.png`, fullPage: true });
     }
+    await page.getByRole('link', { name: 'View recovery results' }).press('Enter');
+    await expect(page.getByRole('heading', { name: 'Recovery comparison' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Recovery comparison' })).toBeInViewport();
   });
 }
