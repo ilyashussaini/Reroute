@@ -1,6 +1,10 @@
 # Reroute
 Reroute finds replacement itineraries after flight cancellations and allocates limited seats across passengers. In the two-passenger example, the first passenger can take either Chicago departure. Giving them the later one saves the only New York connection for the second passenger. Greedy recovers one passenger and global optimization recovers both.
 
+**[Try the live demo](https://reroute-t0qq.onrender.com/)**
+
+The demo runs on Render Free. After 15 minutes of inactivity, the service may sleep. If the first visit takes about a minute to load, allow it time to start. [Render Free hosting limitations](https://render.com/docs/free#spinning-down-on-idle)
+
 [Desktop comparison](docs/dashboard-desktop.png) · [Mobile workspace](docs/dashboard-mobile.png)
 
 ![Denver hub recovery comparison and flight inspector](docs/dashboard-desktop.png)
